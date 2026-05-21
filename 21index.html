@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ваш помощник — Touch Oil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* =========================================================
+   CSS VARIABLES
+========================================================= */
+:root {
+  --bg-main:    #070d1b;
+  --bg-panel:   #0d1626;
+  --bg-card:    #111e33;
+  --bg-hover:   #162338;
+  --bg-active:  #0a2040;
+  --text-main:  #dce8f5;
+  --text-muted: #627898;
+  --text-dim:   #2e4260;
+  --accent:     #10b981;
+  --accent-dim: rgba(16,185,129,.12);
+  --accent-mid: rgba(16,185,129,.22);
+  --amber:      #f59e0b;
+  --red:        #ef4444;
+  --blue:       #3b82f6;
+  --border:     #162338;
+  --border-hi:  #1e3050;
+  --sb-width:   258px;
+  --hdr-height: 54px;
+  --radius:     10px;
+  --radius-sm:  6px;
+  --radius-lg:  14px;
+  --shadow:     0 8px 32px rgba(0,0,0,.45);
+  --transition: .18s ease;
+  --font-h: 'Outfit', sans-serif;
+  --font-b: 'DM Sans', sans-serif;
+  --font-logo: 'Bebas Neue', sans-serif;
+}
+[data-theme="light"] {
+  --bg-main:    #eef2f8;
+  --bg-panel:   #ffffff;
+  --bg-card:    #f7fafd;
+  --bg-hover:   #e8f4ef;
+  --bg-active:  #d9ede6;
+  --text-main:  #0c1a2e;
+  --text-muted: #4a6480;
+  --text-dim:   #9ab0c8;
+  --accent:     #059669;
+  --accent-dim: rgba(5,150,105,.10);
+  --accent-mid: rgba(5,150,105,.20);
+  --amber:      #d97706;
+  --red:        #dc2626;
+  --blue:       #2563eb;
+  --border:     #dce5f0;
+  --border-hi:  #c8d8ea;
+  --shadow:     0 4px 20px rgba(0,0,0,.08);
+}
+
+/* =========================================================
+   RESET & BASE
+========================================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-b);
+  background: var(--bg-main);
+  color: var(--text-main);
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.55;
+  transition: background var(--transition), color var(--transition);
+}
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+.sidebar {
+  width: var(--sb-width);
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  z-index: 30;
+  transition: background var(--transition), border-color var(--transition);
+}
+.sb-logo {
+  padding: 18px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.sb-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.sb-logo-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  color: #fff;
+  flex-shrink: 0;
+}
+.sb-brand-name {
+  font-family: var(--font-logo);
+  font-size: 24px;
+  letter-spacing: 2.5px;
+  color: var(--text-main);
+  line-height: 1;
+}
+.sb-brand-sub {
+  font-family: var(--font-h);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-top: 3px;
+  letter-spacing: .3px;
+}
+
+/* Role toggle */
+.role-toggle {
+  margin: 12px 14px 0;
+  display: flex;
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 3px;
+}
+.role-btn {
+  flex: 1;
+  padding: 5px;
+  font-family: var(--font-h);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-radius: 5px;
+  transition: all var(--transition);
+  text-align: center;
+}
+.role-btn.active { background: var(--accent); color: #fff; }
+
+/* Nav */
+.sb-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 10px;
+}
+.sb-nav::-webkit-scrollbar { width: 0; }
+.nav-sect {
+  font-family: var(--font-h);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  padding: 0 10px;
+  margin: 12px 0 5px;
+}
+.nav-sect:first-child { margin-top: 0; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 11px;
+  border-radius: 7px;
+  font-family: var(--font-h);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 1px;
+}
+.nav-item:hover { background: var(--bg-hover); color: var(--text-main); }
+.nav-item.active {
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-weight: 600;
+}
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 22%; height: 56%;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 0 3px 3px 0;
+}
+.nav-item i { font-size: 15px; width: 18px; text-align: center; flex-shrink: 0; }
+.nav-pill {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+.pill-red { background: rgba(239,68,68,.15); color: var(--red); }
+.pill-green { background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent-mid); }
+
+/* Sidebar bottom */
+.sb-bottom {
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.user-ava {
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #047857, #059669);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-h);
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+.user-info { flex: 1; min-width: 0; }
+.user-name { font-family: var(--font-h); font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-dept { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+.theme-btn {
+  width: 30px; height: 30px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg-hover);
+  color: var(--text-muted);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+.theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+/* =========================================================
+   CONTENT AREA
+========================================================= */
+.content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+/* Header */
+.header {
+  height: var(--hdr-height);
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 14px;
+  flex-shrink: 0;
+}
+.hdr-breadcrumb {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-h);
+  font-size: 13px;
+}
+.bc-par { color: var(--text-muted); }
+.bc-sep { color: var(--text-dim); font-size: 10px; }
+.bc-cur { color: var(--text-main); font-weight: 600; }
+.hdr-right { display: flex; align-items: center; gap: 9px; }
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-family: var(--font-h);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: blink 2.5s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.35} }
+.hdr-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 13px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-family: var(--font-h);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: all var(--transition);
+}
+.hdr-btn:hover { color: var(--text-main); border-color: var(--border-hi); }
+
+/* =========================================================
+   MAIN / PAGES
+========================================================= */
+.main { flex: 1; overflow: hidden; position: relative; }
+.page { display: none; height: 100%; flex-direction: column; overflow: hidden; }
+.page.active { display: flex; }
+
+/* =========================================================
+   REUSABLE COMPONENTS
+========================================================= */
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 14px; border-radius: var(--radius-sm);
+  font-family: var(--font-h); font-size: 13px; font-weight: 500;
+  border: 1px solid var(--border);
+  background: var(--bg-card); color: var(--text-main);
+  transition: all var(--transition);
+}
+.btn:hover { background: var(--bg-hover); border-color: var(--border-hi); }
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-primary:hover { opacity: .88; }
+.btn-amber { background: rgba(245,158,11,.12); color: var(--amber); border-color: rgba(245,158,11,.2); }
+.btn-danger { background: rgba(239,68,68,.1); color: var(--red); border-color: rgba(239,68,68,.18); }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+.btn-icon { padding: 7px 9px; }
+
+/* Tags */
+.tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 9px; border-radius: 20px;
+  font-family: var(--font-h); font-size: 11.5px; font-weight: 500;
+}
+.tag-green { background: rgba(16,185,129,.1); color: var(--accent); border: 1px solid rgba(16,185,129,.22); }
+.tag-amber { background: rgba(245,158,11,.1); color: var(--amber); border: 1px solid rgba(245,158,11,.2); }
+.tag-red   { background: rgba(239,68,68,.1);  color: var(--red);   border: 1px solid rgba(239,68,68,.2); }
+.tag-blue  { background: rgba(59,130,246,.1);  color: var(--blue);  border: 1px solid rgba(59,130,246,.2); }
+.tag-gray  { background: var(--bg-hover); color: var(--text-muted); border: 1px solid var(--border); }
+
+/* Cards */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+/* Inputs */
+.input {
+  width: 100%; padding: 8px 13px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); color: var(--text-main);
+  font-family: var(--font-b); font-size: 13.5px;
+  outline: none; transition: border-color var(--transition);
+}
+.input:focus { border-color: var(--accent); }
+.input::placeholder { color: var(--text-dim); }
+select.input { cursor: pointer; }
+textarea.input { resize: vertical; line-height: 1.6; }
+
+/* Page toolbar */
+.ptbar {
+  padding: 13px 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+  display: flex; align-items: center; gap: 12px;
+  flex-shrink: 0;
+}
+.ptbar-title {
+  font-family: var(--font-h);
+  font-size: 15.5px; font-weight: 600;
+  flex: 1;
+  display: flex; align-items: center; gap: 9px;
+}
+.ptbar-title i { color: var(--accent); font-size: 16px; }
+
+/* Tab strip */
+.tabstrip {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+  padding: 0 22px;
+  flex-shrink: 0;
+}
+.tbtab {
+  padding: 10px 15px;
+  font-family: var(--font-h); font-size: 13px; font-weight: 500;
+  color: var(--text-muted); cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all var(--transition);
+  display: flex; align-items: center; gap: 7px;
+}
+.tbtab:hover { color: var(--text-main); }
+.tbtab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Stat cards */
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+.stat-label { font-family: var(--font-h); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--text-muted); margin-bottom: 7px; }
+.stat-value { font-family: var(--font-h); font-size: 26px; font-weight: 700; }
+.stat-trend { font-family: var(--font-h); font-size: 12px; color: var(--accent); margin-top: 4px; }
+.stat-trend.muted { color: var(--text-muted); }
+.stat-trend.warn  { color: var(--amber); }
+
+/* Data table */
+.dtable { width: 100%; border-collapse: collapse; }
+.dtable th { text-align: left; padding: 9px 14px; font-family: var(--font-h); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+.dtable td { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+.dtable tr:last-child td { border-bottom: none; }
+.dtable tr:hover td { background: var(--bg-hover); }
+
+/* Toggle switch */
+.toggle { width: 38px; height: 20px; border-radius: 10px; background: var(--bg-hover); border: 1px solid var(--border); cursor: pointer; position: relative; transition: background var(--transition); flex-shrink: 0; }
+.toggle.on { background: var(--accent); border-color: var(--accent); }
+.toggle::after { content:''; position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #fff; top: 2px; left: 2px; transition: left var(--transition); }
+.toggle.on::after { left: 20px; }
+
+/* Spinner */
+.spin { width: 22px; height: 22px; border: 2.5px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg-hover); border-radius: 4px; }
+
+/* =========================================================
+   CHAT COMPONENTS
+========================================================= */
+.chat-body { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.msg { display: flex; gap: 10px; max-width: 86%; }
+.msg.user { flex-direction: row-reverse; align-self: flex-end; }
+.msg-av {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; font-family: var(--font-h);
+  flex-shrink: 0; margin-top: 2px;
+}
+.msg-av.sys { background: linear-gradient(135deg, #047857, #10b981); color: #fff; }
+.msg-av.usr { background: var(--bg-hover); color: var(--text-muted); border: 1px solid var(--border); }
+.msg-bbl { padding: 11px 15px; border-radius: 13px; font-size: 13.5px; line-height: 1.65; }
+.msg.sys .msg-bbl { background: var(--bg-card); border: 1px solid var(--border); border-radius: 3px 13px 13px 13px; }
+.msg.user .msg-bbl { background: rgba(59,130,246,.13); border: 1px solid rgba(59,130,246,.22); border-radius: 13px 3px 13px 13px; }
+.msg-srcs { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 5px; }
+.src-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 20px;
+  background: var(--bg-hover); border: 1px solid var(--border);
+  font-family: var(--font-h); font-size: 11.5px; color: var(--text-muted);
+  cursor: pointer; transition: all var(--transition);
+}
+.src-chip:hover { color: var(--accent); border-color: var(--accent-mid); }
+.src-chip i { font-size: 11px; color: var(--accent); }
+
+.chat-input-row {
+  padding: 11px 15px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-panel);
+  display: flex; gap: 9px; align-items: center;
+}
+.chat-in {
+  flex: 1; padding: 9px 16px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 24px; color: var(--text-main);
+  font-family: var(--font-b); font-size: 13.5px;
+  outline: none; transition: border-color var(--transition);
+}
+.chat-in:focus { border-color: var(--accent); }
+.chat-in::placeholder { color: var(--text-dim); }
+.chat-send {
+  width: 37px; height: 37px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+  transition: opacity var(--transition);
+}
+.chat-send:hover { opacity: .85; }
+.suggestions {
+  padding: 9px 15px; border-top: 1px solid var(--border);
+  background: var(--bg-panel);
+  display: flex; gap: 7px; flex-wrap: wrap; align-items: center;
+}
+.sug-chip {
+  padding: 5px 12px; border-radius: 20px;
+  border: 1px solid var(--border); background: var(--bg-card);
+  font-family: var(--font-h); font-size: 12.5px; color: var(--text-muted);
+  cursor: pointer; transition: all var(--transition);
+}
+.sug-chip:hover { color: var(--accent); border-color: var(--accent-mid); background: var(--accent-dim); }
+
+/* =========================================================
+   PAGE: БАЗА ЗНАНИЙ
+========================================================= */
+.kb-layout { display: grid; grid-template-columns: 200px 1fr 215px; height: 100%; overflow: hidden; }
+
+/* Doc tree */
+.doc-tree {
+  border-right: 1px solid var(--border);
+  background: var(--bg-panel);
+  padding: 12px 8px;
+  overflow-y: auto;
+}
+.dt-sect { font-family: var(--font-h); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--text-dim); padding: 0 8px; margin-bottom: 5px; }
+.dt-folder {
+  display: flex; align-items: center; gap: 7px;
+  padding: 6px 8px; border-radius: 5px; cursor: pointer;
+  font-family: var(--font-h); font-size: 12.5px; color: var(--text-muted);
+  transition: all var(--transition); margin-bottom: 1px;
+}
+.dt-folder:hover { background: var(--bg-hover); color: var(--text-main); }
+.dt-folder i.fi { font-size: 13px; color: var(--amber); }
+.dt-chevron { margin-left: auto; font-size: 10px; transition: transform var(--transition); }
+.dt-folder.open .dt-chevron { transform: rotate(90deg); }
+.dt-files { padding-left: 10px; }
+.dt-file {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 8px; border-radius: 5px; cursor: pointer;
+  font-family: var(--font-h); font-size: 12px; color: var(--text-muted);
+  transition: all var(--transition); margin-bottom: 1px;
+}
+.dt-file:hover { background: var(--bg-hover); color: var(--text-main); }
+.dt-file.sel { background: var(--accent-dim); color: var(--accent); }
+.dt-file i { font-size: 11px; }
+
+/* Sources panel */
+.src-panel {
+  border-left: 1px solid var(--border);
+  background: var(--bg-panel);
+  padding: 13px 12px;
+  overflow-y: auto;
+}
+.src-panel-title { font-family: var(--font-h); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--text-muted); margin-bottom: 10px; }
+.src-card { border: 1px solid var(--border); border-radius: 7px; padding: 10px 12px; margin-bottom: 7px; cursor: pointer; transition: border-color var(--transition); }
+.src-card:hover { border-color: var(--accent); }
+.src-card-name { font-family: var(--font-h); font-size: 12.5px; font-weight: 600; margin-bottom: 3px; line-height: 1.4; }
+.src-card-ref { font-size: 11.5px; color: var(--text-muted); }
+.src-card-ok { display: flex; align-items: center; gap: 4px; margin-top: 6px; font-family: var(--font-h); font-size: 11px; color: var(--accent); }
+
+/* =========================================================
+   PAGE: НАЛОГОВЫЙ
+========================================================= */
+.tax-layout { display: grid; grid-template-columns: 175px 1fr; height: 100%; overflow: hidden; }
+.tax-topics {
+  border-right: 1px solid var(--border);
+  background: var(--bg-panel);
+  padding: 12px 8px;
+  overflow-y: auto;
+  display: flex; flex-direction: column;
+}
+.tax-topic {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px; border-radius: 6px;
+  font-family: var(--font-h); font-size: 12.5px; color: var(--text-muted);
+  cursor: pointer; transition: all var(--transition); margin-bottom: 1px;
+}
+.tax-topic:hover { background: var(--bg-hover); color: var(--text-main); }
+.tax-topic.active { background: var(--accent-dim); color: var(--accent); font-weight: 600; }
+.tax-topic i { font-size: 13px; width: 15px; text-align: center; }
+.tax-src-info { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); }
+.tax-src-lbl { font-family: var(--font-h); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .7px; color: var(--text-dim); margin-bottom: 6px; }
+.tax-src-list { font-size: 12px; color: var(--text-muted); line-height: 2.1; }
+.tax-sync { display: flex; align-items: center; gap: 5px; font-family: var(--font-h); font-size: 11.5px; color: var(--accent); margin-top: 7px; }
+
+.tax-content { display: flex; flex-direction: column; overflow: hidden; }
+.tax-recent {
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-card);
+  flex-shrink: 0;
+}
+.tax-recent-lbl { font-family: var(--font-h); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .7px; color: var(--text-dim); margin-bottom: 6px; }
+.tax-recent-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.rtag {
+  padding: 3px 10px; border-radius: 20px;
+  border: 1px solid var(--border); background: var(--bg-hover);
+  font-family: var(--font-h); font-size: 12px; color: var(--text-muted);
+  cursor: pointer; transition: all var(--transition);
+}
+.rtag:hover { color: var(--accent); border-color: var(--accent-mid); }
+
+.tax-upload {
+  margin: 11px 14px;
+  border: 1px dashed var(--border-hi);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 12px;
+  cursor: pointer; transition: all var(--transition);
+  background: var(--bg-card); flex-shrink: 0;
+}
+.tax-upload:hover { border-color: var(--accent); background: var(--accent-dim); }
+.tax-upload i { font-size: 24px; color: var(--text-muted); }
+.tax-upload-title { font-family: var(--font-h); font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.tax-upload-sub { font-size: 12px; color: var(--text-muted); }
+
+/* FNS analysis panel */
+.fns-panel {
+  display: none;
+  margin: 0 14px 11px;
+  border: 1px solid rgba(239,68,68,.3);
+  border-radius: var(--radius);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.fns-panel.show { display: block; }
+.fns-hdr { background: rgba(239,68,68,.1); padding: 11px 15px; display: flex; align-items: center; gap: 8px; }
+.fns-hdr-title { font-family: var(--font-h); font-size: 13px; font-weight: 700; color: var(--red); flex: 1; display: flex; align-items: center; gap: 8px; }
+.fns-body { padding: 13px 15px; }
+.fns-row { display: flex; gap: 8px; margin-bottom: 6px; font-size: 13px; }
+.fns-lbl { width: 155px; flex-shrink: 0; color: var(--text-muted); font-family: var(--font-h); font-size: 12px; }
+.fns-val { font-weight: 600; }
+.fns-val.urgent { color: var(--red); }
+.fns-docs { margin-top: 9px; padding-left: 14px; color: var(--text-muted); font-size: 12.5px; line-height: 2; }
+.fns-actions { display: flex; gap: 8px; margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--border); }
+
+/* Draft block */
+.draft-block {
+  display: none;
+  margin: 0 14px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.draft-bar { padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--bg-panel); display: flex; align-items: center; gap: 8px; }
+.draft-bar-title { font-family: var(--font-h); font-size: 13px; font-weight: 600; flex: 1; display: flex; align-items: center; gap: 7px; }
+.draft-bar-title i { color: var(--accent); }
+.draft-ta { width: 100%; min-height: 180px; max-height: 240px; padding: 14px 15px; background: var(--bg-card); border: none; color: var(--text-main); font-family: 'Courier New', monospace; font-size: 12.5px; line-height: 1.85; resize: vertical; outline: none; }
+
+/* =========================================================
+   PAGE: ПОИСК ПАРТНЁРОВ
+========================================================= */
+.partners-wrap { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+.search-area { padding: 13px 22px; border-bottom: 1px solid var(--border); background: var(--bg-panel); flex-shrink: 0; }
+.search-row { display: flex; gap: 10px; align-items: center; }
+.search-wrap { flex: 1; position: relative; }
+.search-wrap i.si { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 14px; pointer-events: none; }
+.search-wrap .input { padding-left: 38px; }
+.filter-row { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+.filter-lbl { font-family: var(--font-h); font-size: 12px; color: var(--text-muted); }
+.fchip {
+  padding: 4px 12px; border-radius: 20px;
+  border: 1px solid var(--border); background: var(--bg-card);
+  font-family: var(--font-h); font-size: 12px; color: var(--text-muted);
+  cursor: pointer; transition: all var(--transition);
+  display: flex; align-items: center; gap: 5px;
+}
+.fchip.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent-mid); }
+
+.results-list { flex: 1; overflow-y: auto; padding: 14px 22px; display: flex; flex-direction: column; gap: 11px; }
+.result-count { font-family: var(--font-h); font-size: 13px; color: var(--text-muted); margin-bottom: 2px; }
+
+.rcard { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 19px; transition: border-color var(--transition), box-shadow var(--transition); }
+.rcard:hover { border-color: var(--border-hi); box-shadow: var(--shadow); }
+.rc-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 12px; }
+.rc-name { font-family: var(--font-h); font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+.rc-inn { font-size: 12.5px; color: var(--text-muted); }
+.match-b { padding: 5px 13px; border-radius: 20px; font-family: var(--font-h); font-size: 13.5px; font-weight: 700; }
+.m-hi { background: rgba(16,185,129,.12); color: var(--accent); border: 1px solid rgba(16,185,129,.25); }
+.m-mid { background: rgba(245,158,11,.1); color: var(--amber); border: 1px solid rgba(245,158,11,.2); }
+.m-lo { background: rgba(239,68,68,.08); color: var(--red); border: 1px solid rgba(239,68,68,.15); }
+.rc-metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 11px; }
+.rc-m-lbl { font-size: 10.5px; color: var(--text-muted); font-family: var(--font-h); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 3px; }
+.rc-m-val { font-family: var(--font-h); font-size: 14.5px; font-weight: 700; }
+.rc-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+.rc-note { font-size: 12.5px; color: var(--text-muted); margin-bottom: 11px; line-height: 1.5; }
+.rc-actions { display: flex; gap: 7px; }
+
+/* Contractor detail */
+.card-detail { display: none; flex-direction: column; height: 100%; overflow: hidden; }
+.card-detail.show { display: flex; }
+.partners-list-wrap { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+.partners-list-wrap.hidden { display: none; }
+
+.ctab-content { display: none; }
+.ctab-content.active { display: block; }
+
+/* Timeline */
+.tl { padding: 4px 0; }
+.tl-item { display: flex; gap: 13px; margin-bottom: 18px; position: relative; }
+.tl-item::before { content:''; position: absolute; left: 7px; top: 20px; bottom: -3px; width: 1px; background: var(--border); }
+.tl-item:last-child::before { display: none; }
+.tl-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg-card); flex-shrink: 0; margin-top: 3px; }
+.tl-dot.gray { background: var(--bg-hover); border-color: var(--border); }
+.tl-dot.amb { background: var(--amber); }
+.tl-date { font-family: var(--font-h); font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
+.tl-title { font-family: var(--font-h); font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+.tl-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+
+/* Check list */
+.chk-item { display: flex; gap: 11px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.chk-item:last-child { border-bottom: none; }
+.chk-ico { font-size: 17px; flex-shrink: 0; margin-top: 1px; }
+.chk-lbl { font-family: var(--font-h); font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.chk-sub { font-size: 12.5px; color: var(--text-muted); }
+
+/* Metric mini */
+.m-mini { background: var(--bg-hover); border-radius: 7px; padding: 11px 13px; }
+.m-mini-lbl { font-size: 11px; color: var(--text-muted); font-family: var(--font-h); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }
+.m-mini-val { font-family: var(--font-h); font-size: 18px; font-weight: 700; }
+.m-mini-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+/* =========================================================
+   PAGE: КОНСТРУКТОР
+========================================================= */
+.constr-layout { display: grid; grid-template-columns: 275px 1fr; height: 100%; overflow: hidden; }
+.constr-form {
+  border-right: 1px solid var(--border);
+  padding: 18px;
+  overflow-y: auto;
+  background: var(--bg-panel);
+  display: flex; flex-direction: column; gap: 13px;
+}
+.form-lbl { font-family: var(--font-h); font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: var(--text-muted); margin-bottom: 5px; display: block; }
+.constr-preview { display: flex; flex-direction: column; overflow: hidden; }
+.preview-bar { padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--bg-panel); display: flex; align-items: center; gap: 8px; }
+.preview-bar-title { font-family: var(--font-h); font-size: 13px; font-weight: 600; flex: 1; }
+.preview-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 13px; color: var(--text-muted); }
+.preview-empty i { font-size: 42px; opacity: .18; }
+.preview-empty p { font-family: var(--font-h); font-size: 14px; }
+.preview-empty p.sub { font-size: 12px; margin-top: -6px; }
+.preview-loading { display: none; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 14px; }
+.preview-loading p { font-family: var(--font-h); color: var(--text-muted); }
+.preview-body { flex: 1; overflow-y: auto; padding: 20px; font-family: 'Courier New', monospace; font-size: 12.5px; line-height: 1.9; white-space: pre-wrap; display: none; }
+
+/* =========================================================
+   PAGE: ДАЙДЖЕСТ
+========================================================= */
+.digest-toolbar { padding: 11px 22px; border-bottom: 1px solid var(--border); background: var(--bg-panel); display: flex; gap: 7px; align-items: center; flex-wrap: wrap; flex-shrink: 0; }
+.digest-feed { flex: 1; overflow-y: auto; padding: 14px 22px; display: flex; flex-direction: column; gap: 10px; }
+
+.news-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px 19px; transition: border-color var(--transition); }
+.news-card:hover { border-color: var(--border-hi); }
+.news-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.news-src-tag { padding: 2px 9px; background: var(--bg-hover); border: 1px solid var(--border); border-radius: 20px; font-family: var(--font-h); font-size: 11.5px; color: var(--text-muted); }
+.news-date { font-family: var(--font-h); font-size: 11.5px; color: var(--text-dim); }
+.news-dir { margin-left: auto; }
+.news-title { font-family: var(--font-h); font-size: 14px; font-weight: 600; margin-bottom: 6px; line-height: 1.4; }
+.news-text { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+.news-foot { display: flex; gap: 8px; margin-top: 10px; }
+
+.digest-report { display: none; margin: 14px 22px 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.digest-report.show { display: block; }
+.rep-hdr { padding: 13px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+.rep-title { font-family: var(--font-h); font-size: 15px; font-weight: 700; flex: 1; }
+.rep-body { padding: 18px; font-size: 13.5px; line-height: 1.75; }
+.rep-h2 { font-family: var(--font-h); font-size: 14px; font-weight: 700; margin: 15px 0 7px; color: var(--accent); }
+
+/* =========================================================
+   PAGE: РЫНОЧНЫЕ ИДЕИ
+========================================================= */
+.ideas-wrap { display: flex; height: 100%; overflow: hidden; }
+.ideas-kanban { flex: 1; overflow-x: auto; padding: 15px; display: flex; gap: 11px; }
+.kan-col { width: 230px; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; }
+.kan-hdr { padding: 8px 12px; border-radius: 7px; font-family: var(--font-h); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; margin-bottom: 1px; }
+.kh-new  { background: rgba(59,130,246,.12); color: var(--blue); }
+.kh-work { background: rgba(245,158,11,.12); color: var(--amber); }
+.kh-done { background: rgba(16,185,129,.12); color: var(--accent); }
+.kh-pass { background: var(--bg-hover); color: var(--text-muted); }
+.idea-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 7px; padding: 12px 13px; cursor: pointer; transition: all var(--transition); }
+.idea-card:hover { border-color: var(--border-hi); box-shadow: var(--shadow); transform: translateY(-1px); }
+.idea-title { font-family: var(--font-h); font-size: 13px; font-weight: 600; margin-bottom: 5px; line-height: 1.4; }
+.idea-meta { font-size: 11.5px; color: var(--text-muted); margin-bottom: 7px; }
+.idea-src { font-size: 11px; color: var(--text-dim); margin-top: 6px; }
+
+/* Idea detail panel */
+.idea-detail {
+  display: none;
+  width: 330px; flex-shrink: 0;
+  border-left: 1px solid var(--border);
+  background: var(--bg-panel);
+  padding: 16px; overflow-y: auto;
+  flex-direction: column; gap: 12px;
+}
+.idea-detail.show { display: flex; }
+.cap-row { display: flex; align-items: center; gap: 9px; padding: 8px 12px; border-radius: 6px; margin-bottom: 5px; font-size: 12.5px; }
+.cap-have { background: rgba(16,185,129,.07); border: 1px solid rgba(16,185,129,.15); }
+.cap-need { background: rgba(245,158,11,.07); border: 1px solid rgba(245,158,11,.15); }
+.cap-ico { font-size: 13px; flex-shrink: 0; }
+.cap-have .cap-ico { color: var(--accent); }
+.cap-need .cap-ico { color: var(--amber); }
+.step-item { display: flex; gap: 10px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 6px; }
+.step-num { width: 22px; height: 22px; border-radius: 50%; background: rgba(59,130,246,.12); color: var(--blue); font-size: 12px; font-weight: 700; font-family: var(--font-h); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+.step-txt { font-size: 12.5px; line-height: 1.55; }
+
+/* =========================================================
+   PAGE: ADMIN
+========================================================= */
+.admin-layout { display: grid; grid-template-columns: 195px 1fr; height: 100%; overflow: hidden; }
+.admin-nav { border-right: 1px solid var(--border); background: var(--bg-panel); padding: 12px 8px; display: flex; flex-direction: column; gap: 1px; }
+.admin-nav-item { display: flex; align-items: center; gap: 9px; padding: 9px 11px; border-radius: 6px; font-family: var(--font-h); font-size: 13px; font-weight: 500; color: var(--text-muted); cursor: pointer; transition: all var(--transition); }
+.admin-nav-item:hover { background: var(--bg-hover); color: var(--text-main); }
+.admin-nav-item.active { background: var(--accent-dim); color: var(--accent); font-weight: 600; }
+.admin-nav-item i { font-size: 14px; width: 16px; text-align: center; }
+.admin-content { overflow-y: auto; }
+.admin-panel { display: none; padding: 20px 24px; }
+.admin-panel.active { display: block; }
+.admin-sec-title { font-family: var(--font-h); font-size: 14px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+.sg4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 11px; margin-bottom: 20px; }
+.sg3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 11px; margin-bottom: 20px; }
+.sg2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+
+/* Source row */
+.src-row { display: flex; align-items: center; gap: 12px; padding: 11px 13px; border: 1px solid var(--border); border-radius: 7px; margin-bottom: 6px; background: var(--bg-card); }
+.src-row-name { flex: 1; font-size: 13px; font-family: var(--font-h); }
+.src-row-type { font-size: 11.5px; color: var(--text-muted); background: var(--bg-hover); padding: 2px 8px; border-radius: 20px; font-family: var(--font-h); }
+
+/* File queue */
+.fq-item { display: flex; align-items: center; gap: 11px; padding: 10px 13px; border: 1px solid var(--border); border-radius: 7px; margin-bottom: 6px; background: var(--bg-card); }
+.fq-ico { font-size: 22px; flex-shrink: 0; }
+.fq-info { flex: 1; min-width: 0; }
+.fq-name { font-family: var(--font-h); font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fq-meta { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
+.prog-bar { height: 5px; background: var(--bg-hover); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 3px; }
+
+/* Billing bars */
+.bill-row { margin-bottom: 11px; }
+.bill-lbl { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; font-family: var(--font-h); }
+.bill-lbl b { font-weight: 600; }
+.bill-bar { height: 9px; background: var(--bg-hover); border-radius: 5px; overflow: hidden; }
+.bill-fill { height: 100%; border-radius: 5px; }
+
+/* =========================================================
+   UTILITY
+========================================================= */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.g3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; }
+.mt4  { margin-top: 4px; }
+.mt8  { margin-top: 8px; }
+.mt12 { margin-top: 12px; }
+.mt16 { margin-top: 16px; }
+.mb8  { margin-bottom: 8px; }
+.mb12 { margin-bottom: 12px; }
+.mb16 { margin-bottom: 16px; }
+.flex { display: flex; }
+.items-c { align-items: center; }
+.gap6 { gap: 6px; }
+.gap8 { gap: 8px; }
+.flex1 { flex: 1; }
+.fw6 { font-weight: 600; }
+.fs12 { font-size: 12px; }
+.fs13 { font-size: 13px; }
+.c-acc { color: var(--accent); }
+.c-mut { color: var(--text-muted); }
+.c-amb { color: var(--amber); }
+.c-red { color: var(--red); }
+.fh { font-family: var(--font-h); }
+.upload-drop {
+  border: 1px dashed var(--border-hi); border-radius: var(--radius);
+  padding: 22px; text-align: center; cursor: pointer;
+  background: var(--bg-card); margin-bottom: 14px;
+  transition: all var(--transition);
+}
+.upload-drop:hover { border-color: var(--accent); background: var(--accent-dim); }
+.upload-drop i { font-size: 32px; color: var(--text-dim); margin-bottom: 8px; display: block; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SIDEBAR
+═══════════════════════════════════════════════════════════ -->
+<nav class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-brand">
+      <div class="sb-logo-icon"><i class="fa-solid fa-oil-well"></i></div>
+      <div>
+        <div class="sb-brand-name">TOUCH OIL</div>
+        <div class="sb-brand-sub">Ваш помощник</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Role toggle -->
+  <div style="padding:0 10px">
+    <div class="role-toggle mt8">
+      <button class="role-btn active" id="btn-user" onclick="switchRole('user')">Сотрудник</button>
+      <button class="role-btn" id="btn-admin" onclick="switchRole('admin')">Администратор</button>
+    </div>
+  </div>
+
+  <div class="sb-nav">
+    <div id="nav-user">
+      <div class="nav-sect">Инструменты</div>
+      <button class="nav-item active" data-pg="pg-knowledge" onclick="showPage('pg-knowledge',this)">
+        <i class="fa-solid fa-book-open"></i> База знаний
+      </button>
+      <button class="nav-item" data-pg="pg-tax" onclick="showPage('pg-tax',this)">
+        <i class="fa-solid fa-shield-halved"></i> Налоговый
+      </button>
+      <button class="nav-item" data-pg="pg-partners" onclick="showPage('pg-partners',this)">
+        <i class="fa-solid fa-handshake"></i> Поиск партнёров
+      </button>
+      <button class="nav-item" data-pg="pg-constructor" onclick="showPage('pg-constructor',this)">
+        <i class="fa-solid fa-file-pen"></i> Конструктор
+      </button>
+      <div class="nav-sect">Аналитика</div>
+      <button class="nav-item" data-pg="pg-digest" onclick="showPage('pg-digest',this)">
+        <i class="fa-solid fa-newspaper"></i> Дайджест
+        <span class="nav-pill pill-green">Новое</span>
+      </button>
+      <button class="nav-item" data-pg="pg-ideas" onclick="showPage('pg-ideas',this)">
+        <i class="fa-solid fa-lightbulb"></i> Рыночные идеи
+      </button>
+    </div>
+    <div id="nav-admin" style="display:none">
+      <div class="nav-sect">Управление</div>
+      <button class="nav-item" onclick="showAdminPanel('adm-overview',this)">
+        <i class="fa-solid fa-gauge-high"></i> Обзор
+      </button>
+      <button class="nav-item" onclick="showAdminPanel('adm-docs',this)">
+        <i class="fa-solid fa-folder-open"></i> Документы
+        <span class="nav-pill pill-red" style="margin-left:auto">3</span>
+      </button>
+      <button class="nav-item" onclick="showAdminPanel('adm-sources',this)">
+        <i class="fa-solid fa-rss"></i> Источники
+      </button>
+      <button class="nav-item" onclick="showAdminPanel('adm-users',this)">
+        <i class="fa-solid fa-users"></i> Пользователи
+      </button>
+      <button class="nav-item" onclick="showAdminPanel('adm-billing',this)">
+        <i class="fa-solid fa-credit-card"></i> Биллинг
+      </button>
+    </div>
+  </div>
+
+  <div class="sb-bottom">
+    <div class="user-ava" id="u-av">АВ</div>
+    <div class="user-info">
+      <div class="user-name" id="u-name">Александр В.</div>
+      <div class="user-dept" id="u-dept">Департамент управления</div>
+    </div>
+    <button class="theme-btn" onclick="toggleTheme()" title="Тема">
+      <i class="fa-solid fa-moon" id="theme-ico"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CONTENT
+═══════════════════════════════════════════════════════════ -->
+<div class="content">
+  <!-- Header -->
+  <header class="header">
+    <div class="hdr-breadcrumb">
+      <span class="bc-par" id="bc-par">Инструменты</span>
+      <i class="fa-solid fa-chevron-right bc-sep"></i>
+      <span class="bc-cur" id="bc-cur">База знаний</span>
+    </div>
+    <div class="hdr-right">
+      <div class="status-badge">
+        <div class="status-dot"></div>
+        <span>Система активна</span>
+      </div>
+      <button class="hdr-btn">
+        <i class="fa-solid fa-bell"></i>
+        <span class="nav-pill pill-red">2</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+
+  <!-- ═══════════════════════════════════════
+       БАЗА ЗНАНИЙ
+  ═══════════════════════════════════════ -->
+  <div class="page active" id="pg-knowledge">
+    <div class="ptbar">
+      <div class="ptbar-title"><i class="fa-solid fa-book-open"></i>База знаний — корпоративные документы</div>
+      <button class="btn btn-sm"><i class="fa-solid fa-plus"></i> Загрузить ЛНД</button>
+    </div>
+    <div class="kb-layout" style="flex:1;overflow:hidden">
+      <!-- Doc tree -->
+      <div class="doc-tree">
+        <div class="dt-sect mb8">Документы ЛНД</div>
+        <div class="dt-folder open" onclick="toggleFolder(this)">
+          <i class="fa fa-folder fi"></i><span>Кадровая политика</span>
+          <i class="fa-solid fa-chevron-right dt-chevron"></i>
+        </div>
+        <div class="dt-files">
+          <div class="dt-file" onclick="selFile(this)"><i class="fa-solid fa-file-pdf c-red"></i>Регламент командировок</div>
+          <div class="dt-file sel" onclick="selFile(this)"><i class="fa-solid fa-file-pdf c-red"></i>Положение об отпусках</div>
+          <div class="dt-file" onclick="selFile(this)"><i class="fa-solid fa-file-pdf c-red"></i>Политика найма</div>
+          <div class="dt-file" onclick="selFile(this)"><i class="fa-solid fa-file-word" style="color:var(--blue)"></i>Положение о выплатах</div>
+        </div>
+        <div class="dt-folder open mt8" onclick="toggleFolder(this)">
+          <i class="fa fa-folder fi"></i><span>Финансы</span>
+          <i class="fa-solid fa-chevron-right dt-chevron"></i>
+        </div>
+        <div class="dt-files">
+          <div class="dt-file" onclick="selFile(this)"><i class="fa-solid fa-file-pdf c-red"></i>Регламент авансов</div>
+          <div class="dt-file" onclick="selFile(this)"><i class="fa-solid fa-file-pdf c-red"></i>Лимиты расходов</div>
+        </div>
+        <div class="dt-folder mt8" onclick="toggleFolder(this)">
+          <i class="fa fa-folder fi"></i><span>Производство</span>
+          <i class="fa-solid fa-chevron-right dt-chevron"></i>
+        </div>
+        <div class="dt-files" style="display:none">
+          <div class="dt-file" onclick="selFile(this)"><i class="fa-solid fa-file-pdf c-red"></i>Стандарт ОТ и ПБ</div>
+          <div class="dt-file" onclick="selFile(this)"><i class="fa-solid fa-file-pdf c-red"></i>Регламент учёта ТМЦ</div>
+          <div class="dt-file" onclick="selFile(this)"><i class="fa-solid fa-file-excel" style="color:var(--accent)"></i>Нормы расхода</div>
+        </div>
+        <div class="dt-folder mt8" onclick="toggleFolder(this)">
+          <i class="fa fa-folder fi"></i><span>Закупки</span>
+          <i class="fa-solid fa-chevron-right dt-chevron"></i>
+        </div>
+        <div class="dt-files" style="display:none">
+          <div class="dt-file" onclick="selFile(this)"><i class="fa-solid fa-file-pdf c-red"></i>Политика закупок МТР</div>
+          <div class="dt-file" onclick="selFile(this)"><i class="fa-solid fa-file-pdf c-red"></i>Регламент тендеров</div>
+          <div class="dt-file" onclick="selFile(this)"><i class="fa-solid fa-file-pdf c-red"></i>Проверка контрагентов</div>
+        </div>
+        <div class="dt-folder mt8" onclick="toggleFolder(this)">
+          <i class="fa fa-folder fi"></i><span>Юридические</span>
+          <i class="fa-solid fa-chevron-right dt-chevron"></i>
+        </div>
+        <div class="dt-files" style="display:none">
+          <div class="dt-file" onclick="selFile(this)"><i class="fa-solid fa-file-pdf c-red"></i>Договорная работа</div>
+          <div class="dt-file" onclick="selFile(this)"><i class="fa-solid fa-file-pdf c-red"></i>Защита данных</div>
+        </div>
+      </div>
+
+      <!-- Chat -->
+      <div style="display:flex;flex-direction:column;overflow:hidden">
+        <div class="chat-body" id="kb-msgs">
+          <div class="msg sys">
+            <div class="msg-av sys"><i class="fa-solid fa-circle-nodes" style="font-size:12px"></i></div>
+            <div><div class="msg-bbl">Добрый день! Задайте вопрос по внутренним документам Touch Oil в свободной форме — найду точный ответ с указанием источника.</div></div>
+          </div>
+          <div class="msg user">
+            <div class="msg-av usr">АВ</div>
+            <div class="msg-bbl">Какой порядок оформления командировки для сотрудников добывающих подразделений?</div>
+          </div>
+          <div class="msg sys">
+            <div class="msg-av sys"><i class="fa-solid fa-circle-nodes" style="font-size:12px"></i></div>
+            <div>
+              <div class="msg-bbl">Согласно <strong>Регламенту командировок Touch Oil №РК-2024-11</strong>, оформление включает три шага:<br><br>
+              <strong>1. Служебная записка</strong> — подаётся руководителем подразделения не позднее чем за 5 рабочих дней.<br>
+              <strong>2. Приказ о командировании</strong> (форма Т-9) — оформляется в системе 1С на основании согласованной служебной записки.<br>
+              <strong>3. Авансовый отчёт</strong> — предоставляется в бухгалтерию не позднее 3 рабочих дней после возвращения.<br><br>
+              Суточные по РФ — <strong>2 500 ₽/сут</strong> (п. 4.1 Положения об оплате командировок). Проживание — по факту, не более 6 000 ₽/сут без согласования.</div>
+              <div class="msg-srcs">
+                <div class="src-chip"><i class="fa-solid fa-file-pdf"></i>Регламент командировок №РК-2024-11</div>
+                <div class="src-chip"><i class="fa-solid fa-file-pdf"></i>Положение об оплате командировок</div>
+              </div>
+            </div>
+          </div>
+          <div class="msg user">
+            <div class="msg-av usr">АВ</div>
+            <div class="msg-bbl">Можно взять коллегу из отдела без согласования с директором?</div>
+          </div>
+          <div class="msg sys">
+            <div class="msg-av sys"><i class="fa-solid fa-circle-nodes" style="font-size:12px"></i></div>
+            <div>
+              <div class="msg-bbl">По <strong>п. 5.1 Регламента командировок</strong>: направление двух и более сотрудников из одного подразделения требует согласования с непосредственным руководителем. Согласования с генеральным директором <em>не требуется</em>, если поездка укладывается в утверждённый квартальный бюджет командировочных расходов подразделения.</div>
+              <div class="msg-srcs">
+                <div class="src-chip"><i class="fa-solid fa-file-pdf"></i>Регламент командировок, п. 5.1</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="suggestions">
+          <span class="fs12 c-mut fh" style="margin-right:3px">Быстрые запросы:</span>
+          <div class="sug-chip" onclick="kbQuery('Какой размер материальной помощи предусмотрен?')">Материальная помощь</div>
+          <div class="sug-chip" onclick="kbQuery('Порядок внеочередного отпуска')">Внеочередной отпуск</div>
+          <div class="sug-chip" onclick="kbQuery('Лимиты закупок без тендера')">Лимиты закупок</div>
+          <div class="sug-chip" onclick="kbQuery('Регламент сдачи ТМЦ на склад')">Сдача на склад</div>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-in" id="kb-in" placeholder="Задайте вопрос по документам компании..." onkeydown="if(event.key==='Enter')kbQuery()">
+          <button class="chat-send" onclick="kbQuery()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+      </div>
+
+      <!-- Sources panel -->
+      <div class="src-panel">
+        <div class="src-panel-title">Источники</div>
+        <div class="src-card">
+          <div class="src-card-name">Регламент командировок №РК-2024-11</div>
+          <div class="src-card-ref">Разделы 3, 5 · Кадровая политика</div>
+          <div class="src-card-ok"><i class="fa-solid fa-circle-check"></i> Действующий</div>
+        </div>
+        <div class="src-card">
+          <div class="src-card-name">Положение об оплате командировок №ПОК-2023-07</div>
+          <div class="src-card-ref">Раздел 4 · Финансы</div>
+          <div class="src-card-ok"><i class="fa-solid fa-circle-check"></i> Действующий</div>
+        </div>
+        <div style="margin-top:12px;padding:10px 12px;background:var(--bg-hover);border-radius:7px;font-size:12px;color:var(--text-muted);line-height:1.6">
+          <i class="fa-solid fa-circle-info" style="color:var(--amber);margin-right:5px"></i>
+          Ответы формируются строго на основе загруженных корпоративных документов Touch Oil.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       НАЛОГОВЫЙ
+  ═══════════════════════════════════════ -->
+  <div class="page" id="pg-tax">
+    <div class="ptbar">
+      <div class="ptbar-title"><i class="fa-solid fa-shield-halved"></i>Налоговый</div>
+      <div class="status-badge"><div class="status-dot"></div><span class="fs12 fh c-mut">Обновлено 12 мин. назад</span></div>
+    </div>
+    <div class="tax-layout" style="flex:1;overflow:hidden">
+      <div class="tax-topics">
+        <div class="dt-sect mb8">Темы</div>
+        <div class="tax-topic active" onclick="setTopic(this)"><i class="fa-solid fa-percent"></i> НДС</div>
+        <div class="tax-topic" onclick="setTopic(this)"><i class="fa-solid fa-user"></i> НДФЛ</div>
+        <div class="tax-topic" onclick="setTopic(this)"><i class="fa-solid fa-chart-line"></i> Налог на прибыль</div>
+        <div class="tax-topic" onclick="setTopic(this)"><i class="fa-solid fa-building"></i> Имущественные</div>
+        <div class="tax-topic" onclick="setTopic(this)"><i class="fa-solid fa-shield"></i> Страховые взносы</div>
+        <div class="tax-topic" onclick="setTopic(this)"><i class="fa-solid fa-star"></i> Спецрежимы</div>
+        <div class="tax-topic" onclick="setTopic(this)"><i class="fa-solid fa-globe"></i> Международные</div>
+        <div class="tax-src-info">
+          <div class="tax-src-lbl">Источники</div>
+          <div class="tax-src-list">nalog.gov.ru<br>minfin.gov.ru<br>Klerk.ru · Buh.ru<br>Pravo.ru · RNK</div>
+          <div class="tax-sync mt8"><i class="fa-solid fa-circle" style="font-size:7px"></i> Синхронизировано</div>
+        </div>
+      </div>
+      <div class="tax-content">
+        <div class="tax-recent">
+          <div class="tax-recent-lbl">Актуальные изменения по НДС</div>
+          <div class="tax-recent-chips">
+            <div class="rtag" onclick="taxQuery('Ставки НДС в 2026 году')">Ставки НДС 2026</div>
+            <div class="rtag" onclick="taxQuery('Вычеты по счетам-фактурам')">Вычеты</div>
+            <div class="rtag" onclick="taxQuery('НДС при экспорте в 2026')">Экспорт</div>
+            <div class="rtag" onclick="taxQuery('Электронные услуги и НДС')">Эл. услуги</div>
+            <div class="rtag" onclick="taxQuery('АСК НДС-2 расхождения')">АСК НДС-2</div>
+          </div>
+        </div>
+
+        <!-- FNS Panel -->
+        <div class="fns-panel" id="fns-panel">
+          <div class="fns-hdr">
+            <div class="fns-hdr-title"><i class="fa-solid fa-triangle-exclamation"></i>Требование ФНС — Высокий приоритет</div>
+            <button class="btn btn-sm btn-danger" onclick="document.getElementById('fns-panel').classList.remove('show')"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="fns-body">
+            <div style="display:flex;gap:12px;align-items:center;padding:10px 12px;background:var(--bg-hover);border-radius:7px;margin-bottom:12px">
+              <i class="fa-solid fa-file-pdf" style="font-size:28px;color:var(--red)"></i>
+              <div>
+                <div style="font-family:var(--font-h);font-size:13px;font-weight:600">Требование ФНС №23940 от 15.05.2026.pdf</div>
+                <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px">4 страницы · Камеральная проверка НДС · OCR применён</div>
+              </div>
+            </div>
+            <div class="fns-row"><div class="fns-lbl">Номер требования</div><div class="fns-val">№ 23940/2026</div></div>
+            <div class="fns-row"><div class="fns-lbl">Тип проверки</div><div class="fns-val">Камеральная — НДС за Q1 2026</div></div>
+            <div class="fns-row"><div class="fns-lbl">Срок ответа</div><div class="fns-val urgent"><i class="fa-solid fa-clock"></i> 24 мая 2026 (осталось 4 дня)</div></div>
+            <div class="fns-row"><div class="fns-lbl">Инспектор</div><div class="fns-val">ИФНС №18 по г. Москве, Волкова Е.А.</div></div>
+            <div style="font-family:var(--font-h);font-size:12.5px;font-weight:600;margin-top:10px;margin-bottom:3px">Запрашиваемые документы (7 позиций):</div>
+            <ul class="fns-docs">
+              <li>Книга покупок за Q1 2026</li>
+              <li>Счета-фактуры от поставщиков свыше 500 000 ₽</li>
+              <li>Договоры с ООО «ТехноСтрой» и ООО «СтройМаш»</li>
+              <li>Акты приёмки работ по указанным контрагентам</li>
+              <li>Платёжные поручения по ООО «ТехноСтрой»</li>
+              <li>Пояснение по расхождениям в Разделе 8 декларации</li>
+              <li>ОСВ по счёту 19 за Q1 2026</li>
+            </ul>
+            <div class="fns-actions">
+              <button class="btn btn-primary" onclick="genTaxDraft()"><i class="fa-solid fa-pen-to-square"></i> Сформировать ответ</button>
+              <button class="btn btn-sm"><i class="fa-solid fa-download"></i> Скачать анализ</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upload zone -->
+        <div class="tax-upload" onclick="showFNS()" id="tax-upl">
+          <i class="fa-solid fa-file-arrow-up"></i>
+          <div>
+            <div class="tax-upload-title">Загрузить требование ФНС или акт проверки</div>
+            <div class="tax-upload-sub">PDF, DOCX · Система сформирует анализ и рекомендации</div>
+          </div>
+          <button class="btn btn-sm" style="margin-left:auto;pointer-events:none">Выбрать файл</button>
+        </div>
+
+        <!-- Draft -->
+        <div class="draft-block" id="draft-block">
+          <div class="draft-bar">
+            <div class="draft-bar-title"><i class="fa-solid fa-file-contract"></i>Черновик ответа на требование ФНС</div>
+            <button class="btn btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('draft-ta').value).catch(()=>{});alert('Скопировано')"><i class="fa-solid fa-copy"></i></button>
+            <button class="btn btn-sm btn-primary"><i class="fa-solid fa-download"></i> .docx</button>
+          </div>
+          <textarea class="draft-ta" id="draft-ta" readonly></textarea>
+        </div>
+
+        <!-- Chat -->
+        <div style="flex:1;overflow:hidden;display:flex;flex-direction:column;min-height:0">
+          <div class="chat-body" id="tax-msgs">
+            <div class="msg sys">
+              <div class="msg-av sys"><i class="fa-solid fa-shield-halved" style="font-size:11px"></i></div>
+              <div><div class="msg-bbl">Задайте вопрос по актуальному налоговому законодательству или загрузите документ ФНС для анализа.</div></div>
+            </div>
+            <div class="msg user">
+              <div class="msg-av usr">АВ</div>
+              <div class="msg-bbl">Что изменилось по НДС при экспорте в 2026 году?</div>
+            </div>
+            <div class="msg sys">
+              <div class="msg-av sys"><i class="fa-solid fa-shield-halved" style="font-size:11px"></i></div>
+              <div>
+                <div class="msg-bbl">По данным nalog.gov.ru (апрель 2026) и разъяснению Минфина №03-07-08/12345 от 14.03.2026:<br><br>С 1 января 2026 года при экспорте за пределы ЕАЭС введён <strong>уведомительный порядок</strong> применения нулевой ставки НДС вместо разрешительного. Срок подачи подтверждающих документов продлён с 180 до 270 дней.<br><br>Для услуг в электронной форме нерезидентам с апреля 2026 действует упрощённая форма счёта-фактуры (письмо ФНС от 02.04.2026 №ЕА-4-15/3987@).</div>
+                <div class="msg-srcs">
+                  <div class="src-chip"><i class="fa-solid fa-globe"></i>nalog.gov.ru · 15.04.2026</div>
+                  <div class="src-chip"><i class="fa-solid fa-file-lines"></i>Письмо Минфина №03-07-08</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <input class="chat-in" id="tax-in" placeholder="Задайте вопрос по налоговому законодательству..." onkeydown="if(event.key==='Enter')taxQuery()">
+            <button class="chat-send" onclick="taxQuery()"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       ПОИСК ПАРТНЁРОВ
+  ═══════════════════════════════════════ -->
+  <div class="page" id="pg-partners">
+    <!-- Partners list view -->
+    <div id="plist" class="partners-list-wrap">
+      <div class="ptbar">
+        <div class="ptbar-title"><i class="fa-solid fa-handshake"></i>Поиск партнёров</div>
+        <span class="fs13 fh c-mut">47 контрагентов в базе</span>
+        <button class="btn btn-sm"><i class="fa-solid fa-file-arrow-up"></i> Загрузить досье</button>
+      </div>
+      <div class="search-area">
+        <div class="search-row">
+          <div class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass si"></i>
+            <input class="input" id="p-search" value="Поставщик буровых растворов, оборот от 500 млн, ХМАО" onkeydown="if(event.key==='Enter')doSearch()">
+          </div>
+          <button class="btn btn-primary" onclick="doSearch()"><i class="fa-solid fa-magnifying-glass"></i> Найти</button>
+        </div>
+        <div class="filter-row">
+          <span class="filter-lbl">Фильтры:</span>
+          <div class="fchip active" onclick="this.classList.toggle('active')"><i class="fa-solid fa-check" style="font-size:10px"></i> Буровые растворы</div>
+          <div class="fchip active" onclick="this.classList.toggle('active')"><i class="fa-solid fa-check" style="font-size:10px"></i> Оборот 500+ млн</div>
+          <div class="fchip active" onclick="this.classList.toggle('active')"><i class="fa-solid fa-check" style="font-size:10px"></i> ДО пройдена</div>
+          <div class="fchip" onclick="this.classList.toggle('active')">Регион</div>
+          <div class="fchip" onclick="this.classList.toggle('active')">Судебная нагрузка</div>
+          <div class="fchip" onclick="this.classList.toggle('active')">Аффилированность</div>
+        </div>
+      </div>
+      <div class="results-list">
+        <div class="result-count">Найдено 3 подходящих контрагента</div>
+        <!-- Result 1 -->
+        <div class="rcard">
+          <div class="rc-top">
+            <div><div class="rc-name">ООО «Растворы-Сервис»</div><div class="rc-inn">ИНН 7724835291 · г. Тюмень · Первое касание: нояб. 2025</div></div>
+            <div class="match-b m-hi">92%</div>
+          </div>
+          <div class="rc-metrics">
+            <div><div class="rc-m-lbl">Оборот</div><div class="rc-m-val">850 млн ₽</div></div>
+            <div><div class="rc-m-lbl">Флоты/бригады</div><div class="rc-m-val">12 флотов</div></div>
+            <div><div class="rc-m-lbl">Опыт</div><div class="rc-m-val">11 лет</div></div>
+          </div>
+          <div class="rc-tags">
+            <span class="tag tag-green"><i class="fa-solid fa-check"></i> ДО пройдена</span>
+            <span class="tag tag-green"><i class="fa-solid fa-check"></i> Обязательный по срокам</span>
+            <span class="tag tag-amber"><i class="fa-solid fa-triangle-exclamation"></i> Средняя суд. нагрузка</span>
+          </div>
+          <div class="rc-note">Из досье: «Гибкий по цене при больших объёмах. Хорошая реакция на срочные заявки в ХМАО, до 48 ч. на сборку бригады» · КП от 12.02.2026</div>
+          <div class="rc-actions">
+            <button class="btn btn-sm btn-primary" onclick="openCard('ООО «Растворы-Сервис»','ИНН 7724835291 · г. Тюмень · Первое касание: 15.11.2025','12 флотов','850 млн ₽','11 лет')"><i class="fa-solid fa-id-card"></i> Карточка</button>
+            <button class="btn btn-sm"><i class="fa-solid fa-envelope"></i> Запросить КП</button>
+            <button class="btn btn-sm"><i class="fa-solid fa-star"></i> В избранное</button>
+          </div>
+        </div>
+        <!-- Result 2 -->
+        <div class="rcard">
+          <div class="rc-top">
+            <div><div class="rc-name">АО «НефтеХимСервис»</div><div class="rc-inn">ИНН 8601034521 · г. Сургут · Первое касание: янв. 2025</div></div>
+            <div class="match-b m-mid">78%</div>
+          </div>
+          <div class="rc-metrics">
+            <div><div class="rc-m-lbl">Оборот</div><div class="rc-m-val">1,2 млрд ₽</div></div>
+            <div><div class="rc-m-lbl">Флоты/бригады</div><div class="rc-m-val">19 флотов</div></div>
+            <div><div class="rc-m-lbl">Опыт</div><div class="rc-m-val">17 лет</div></div>
+          </div>
+          <div class="rc-tags">
+            <span class="tag tag-green"><i class="fa-solid fa-check"></i> ДО пройдена</span>
+            <span class="tag tag-amber"><i class="fa-solid fa-clock"></i> Очередь 6 нед.</span>
+            <span class="tag tag-red"><i class="fa-solid fa-xmark"></i> Претензии 2024</span>
+          </div>
+          <div class="rc-note">Из досье: «Крупный игрок, но жёсткий по цене. Задержка поставки в Q3 2024 на 3 недели» · Презентация 2025</div>
+          <div class="rc-actions">
+            <button class="btn btn-sm btn-primary" onclick="openCard('АО «НефтеХимСервис»','ИНН 8601034521 · г. Сургут · Первое касание: 20.01.2025','19 флотов','1,2 млрд ₽','17 лет')"><i class="fa-solid fa-id-card"></i> Карточка</button>
+            <button class="btn btn-sm"><i class="fa-solid fa-envelope"></i> Запросить КП</button>
+          </div>
+        </div>
+        <!-- Result 3 -->
+        <div class="rcard">
+          <div class="rc-top">
+            <div><div class="rc-name">ООО «Буртех — Западная Сибирь»</div><div class="rc-inn">ИНН 7202241876 · г. Нижневартовск · Первое касание: март 2026</div></div>
+            <div class="match-b m-lo">71%</div>
+          </div>
+          <div class="rc-metrics">
+            <div><div class="rc-m-lbl">Оборот</div><div class="rc-m-val">430 млн ₽</div></div>
+            <div><div class="rc-m-lbl">Флоты/бригады</div><div class="rc-m-val">7 флотов</div></div>
+            <div><div class="rc-m-lbl">Опыт</div><div class="rc-m-val">6 лет</div></div>
+          </div>
+          <div class="rc-tags">
+            <span class="tag tag-amber"><i class="fa-solid fa-clock"></i> ДО в процессе</span>
+            <span class="tag tag-green"><i class="fa-solid fa-tag"></i> Гибкий по цене</span>
+          </div>
+          <div class="rc-note">Оборот ниже порога. Встреча март 2026 — КП не предоставлено. Перспективный на будущее.</div>
+          <div class="rc-actions">
+            <button class="btn btn-sm btn-primary" onclick="openCard('ООО «Буртех — ЗС»','ИНН 7202241876 · г. Нижневартовск · Первое касание: 05.03.2026','7 флотов','430 млн ₽','6 лет')"><i class="fa-solid fa-id-card"></i> Карточка</button>
+            <button class="btn btn-sm"><i class="fa-solid fa-envelope"></i> Запросить КП</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contractor detail -->
+    <div class="card-detail" id="pcard">
+      <div class="ptbar">
+        <button class="btn btn-sm" onclick="closeCard()"><i class="fa-solid fa-arrow-left"></i> К результатам</button>
+        <div class="ptbar-title" id="card-name" style="flex:1;padding-left:12px">—</div>
+        <span class="tag tag-green" style="margin-right:4px"><i class="fa-solid fa-shield-check"></i> Благонадёжный</span>
+        <span class="tag tag-blue">ДО пройдена</span>
+        <button class="btn btn-sm btn-primary" style="margin-left:8px"><i class="fa-solid fa-envelope"></i> Запросить КП</button>
+      </div>
+      <div style="padding:5px 22px 11px;border-bottom:1px solid var(--border);background:var(--bg-panel);font-family:var(--font-h);font-size:12.5px;color:var(--text-muted)" id="card-meta">—</div>
+      <div class="tabstrip">
+        <div class="tbtab active" onclick="cardTab('ct-ov',this)">Обзор</div>
+        <div class="tbtab" onclick="cardTab('ct-doc',this)">Документы <span style="font-size:11px;color:var(--text-dim)">(3)</span></div>
+        <div class="tbtab" onclick="cardTab('ct-hist',this)">История</div>
+        <div class="tbtab" onclick="cardTab('ct-do',this)">Должная осмотрительность</div>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:20px 24px">
+        <!-- Overview -->
+        <div class="ctab-content active" id="ct-ov">
+          <div class="g3 mb12" id="card-metrics">
+            <div class="m-mini"><div class="m-mini-lbl">Оборот</div><div class="m-mini-val" id="cm-rev">—</div><div class="m-mini-sub">2025 год</div></div>
+            <div class="m-mini"><div class="m-mini-lbl">Флоты / бригады</div><div class="m-mini-val" id="cm-fl">—</div><div class="m-mini-sub">Буровые растворы</div></div>
+            <div class="m-mini"><div class="m-mini-lbl">Опыт работы</div><div class="m-mini-val" id="cm-exp">—</div><div class="m-mini-sub">На рынке</div></div>
+          </div>
+          <div class="card mb12">
+            <div class="fs12 c-mut fh fw6" style="text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Направления деятельности</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <span class="tag tag-green">Буровые растворы</span>
+              <span class="tag tag-green">Химические реагенты</span>
+              <span class="tag tag-blue">Сервис в ХМАО-Югре</span>
+              <span class="tag tag-blue">Утилизация шлама</span>
+              <span class="tag tag-gray">ЯМА-НАО (частично)</span>
+            </div>
+          </div>
+          <div class="card mb12">
+            <div class="fs12 c-mut fh fw6" style="text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Заметки из досье</div>
+            <p style="font-size:13.5px;line-height:1.7">Гибкий по цене — неоднократно давали скидку при больших объёмах. Обязательный по срокам контрактов. Хорошая реакция на срочные заявки в ХМАО, до 48 ч. на сборку бригады. Руководитель продаж — Морозов Д.В., тел. +7 (3452) 44-21-88.</p>
+          </div>
+          <div class="card">
+            <div class="fs12 c-mut fh fw6" style="text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Сводка по документам</div>
+            <p style="font-size:13.5px;color:var(--text-muted);line-height:1.7">На основании 3 документов компания является надёжным поставщиком буровых растворов с опытом в ХМАО-Югре. Финансовые показатели стабильны, оборот растёт (+14% к 2024). Аффилированность с нежелательными структурами не выявлена.</p>
+          </div>
+        </div>
+        <!-- Docs -->
+        <div class="ctab-content" id="ct-doc">
+          <div class="tl">
+            <div class="tl-item"><div class="tl-dot"></div><div><div class="tl-date">12 февраля 2026</div><div class="tl-title"><i class="fa-solid fa-file-invoice c-acc" style="margin-right:5px"></i>Коммерческое предложение</div><div class="tl-desc">Буровые растворы: 8 флотов на 6 месяцев · PDF · 2,4 МБ</div><button class="btn btn-sm mt8"><i class="fa-solid fa-eye"></i> Открыть</button></div></div>
+            <div class="tl-item"><div class="tl-dot"></div><div><div class="tl-date">14 марта 2026</div><div class="tl-title"><i class="fa-solid fa-shield-check c-acc" style="margin-right:5px"></i>Справка по должной осмотрительности</div><div class="tl-desc">Полная проверка: ЕГРЮЛ, ФНС, суды, аффилированность · PDF · 1,1 МБ</div><button class="btn btn-sm mt8"><i class="fa-solid fa-eye"></i> Открыть</button></div></div>
+            <div class="tl-item"><div class="tl-dot amb"></div><div><div class="tl-date">18 ноября 2025</div><div class="tl-title"><i class="fa-solid fa-presentation-screen c-amb" style="margin-right:5px"></i>Корпоративная презентация 2025</div><div class="tl-desc">Возможности компании, парк оборудования · PPTX · 8,7 МБ</div><button class="btn btn-sm mt8"><i class="fa-solid fa-eye"></i> Открыть</button></div></div>
+          </div>
+        </div>
+        <!-- History -->
+        <div class="ctab-content" id="ct-hist">
+          <div class="tl">
+            <div class="tl-item"><div class="tl-dot"></div><div><div class="tl-date">12 февраля 2026</div><div class="tl-title">Получено коммерческое предложение</div><div class="tl-desc">По запросу менеджера Петрова К.И. — буровые растворы, 8 флотов, 6 мес.</div></div></div>
+            <div class="tl-item"><div class="tl-dot amb"></div><div><div class="tl-date">20 января 2026</div><div class="tl-title">Встреча в офисе компании</div><div class="tl-desc">Присутствовали: Петров К.И., Морозов Д.В. Обсуждение условий сотрудничества в Q1 2026.</div></div></div>
+            <div class="tl-item"><div class="tl-dot amb"></div><div><div class="tl-date">15 ноября 2025</div><div class="tl-title">Знакомство на БурЭкспо-2025</div><div class="tl-desc">Обмен контактами, получена корпоративная презентация. Договорились о встрече в январе.</div></div></div>
+            <div class="tl-item"><div class="tl-dot gray"></div><div><div class="tl-date">3 сентября 2025</div><div class="tl-title">Входящий звонок</div><div class="tl-desc">Руководитель продаж Морозов Д.В. — представил компанию, уточнил потребности.</div></div></div>
+          </div>
+        </div>
+        <!-- DO -->
+        <div class="ctab-content" id="ct-do">
+          <div style="display:flex;align-items:center;gap:11px;margin-bottom:16px;padding:12px 14px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:var(--radius)">
+            <i class="fa-solid fa-shield-check" style="font-size:26px;color:var(--accent)"></i>
+            <div><div style="font-family:var(--font-h);font-weight:700;color:var(--accent)">Риск: Низкий</div><div style="font-size:12px;color:var(--text-muted)">Проверка: 14.03.2026 · Следующая: 14.09.2026</div></div>
+          </div>
+          <div class="chk-item"><div class="chk-ico c-acc"><i class="fa-solid fa-circle-check"></i></div><div><div class="chk-lbl">Регистрация в ЕГРЮЛ</div><div class="chk-sub">Действующее юрлицо с 12.04.2014. Адрес совпадает с фактическим местонахождением.</div></div></div>
+          <div class="chk-item"><div class="chk-ico c-acc"><i class="fa-solid fa-circle-check"></i></div><div><div class="chk-lbl">Налоговая задолженность</div><div class="chk-sub">По данным ФССП и ФНС задолженность отсутствует.</div></div></div>
+          <div class="chk-item"><div class="chk-ico c-amb"><i class="fa-solid fa-triangle-exclamation"></i></div><div><div class="chk-lbl">Судебная нагрузка</div><div class="chk-sub">3 иска от субподрядчиков за 2023–2024 гг. на сумму до 8 млн ₽. Урегулированы мировыми соглашениями.</div></div></div>
+          <div class="chk-item"><div class="chk-ico c-acc"><i class="fa-solid fa-circle-check"></i></div><div><div class="chk-lbl">Реальность деятельности</div><div class="chk-sub">Парк оборудования подтверждён выездной проверкой. 340 штатных сотрудников по данным СФР.</div></div></div>
+          <div class="chk-item"><div class="chk-ico c-acc"><i class="fa-solid fa-circle-check"></i></div><div><div class="chk-lbl">Аффилированность</div><div class="chk-sub">Нежелательные аффилированности не выявлены. Бенефициар — Растворников И.П. (100%).</div></div></div>
+          <div class="chk-item"><div class="chk-ico c-acc"><i class="fa-solid fa-circle-check"></i></div><div><div class="chk-lbl">Финансовая отчётность</div><div class="chk-sub">Отчётность сдаётся в срок. Прибыль за 2025 г. — 72 млн ₽. Признаков «однодневки» нет.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       КОНСТРУКТОР
+  ═══════════════════════════════════════ -->
+  <div class="page" id="pg-constructor">
+    <div class="ptbar">
+      <div class="ptbar-title"><i class="fa-solid fa-file-pen"></i>Конструктор документов</div>
+    </div>
+    <div class="constr-layout" style="flex:1;overflow:hidden">
+      <div class="constr-form">
+        <div>
+          <label class="form-lbl">Тип документа</label>
+          <select class="input" id="doc-type">
+            <option value="kp">Коммерческое предложение</option>
+            <option value="tz">Техническое задание</option>
+            <option value="spec">Спецификация</option>
+            <option value="letter">Письмо-запрос</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-lbl">Входящий запрос / тезисы</label>
+          <textarea class="input" id="doc-text" rows="7" placeholder="Опишите задачу или вставьте входящий запрос...">Запрос на изготовление 200 резервуаров РГС-25 из стали 09Г2С. Доставка в Сургут до 30 июля 2026. Требуется покраска RAL 7035 и паспорт на каждую ёмкость.</textarea>
+        </div>
+        <div>
+          <label class="form-lbl">Источник</label>
+          <select class="input">
+            <option>Введён вручную</option>
+            <option>Входящий файл</option>
+            <option>Протокол совещания</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-lbl">Стандарт расчёта</label>
+          <select class="input">
+            <option>Методика калькуляции v3.2</option>
+            <option>Упрощённый расчёт</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-lbl">Или загрузить протокол</label>
+          <button class="btn" style="width:100%;justify-content:center"><i class="fa-solid fa-file-audio"></i> Загрузить аудио / документ</button>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:auto" onclick="genDoc()">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Сформировать документ
+        </button>
+      </div>
+      <div class="constr-preview">
+        <div class="preview-bar">
+          <span class="preview-bar-title" id="prev-title">Предварительный просмотр</span>
+          <button class="btn btn-sm" id="prev-copy" style="display:none" onclick="navigator.clipboard.writeText(document.getElementById('prev-body').textContent).catch(()=>{});alert('Скопировано')"><i class="fa-solid fa-copy"></i> Копировать</button>
+          <button class="btn btn-sm btn-primary" id="prev-dl" style="display:none"><i class="fa-solid fa-download"></i> .docx</button>
+        </div>
+        <div class="preview-loading" id="prev-load">
+          <div class="spin" style="width:30px;height:30px;border-width:3px"></div>
+          <p class="fh c-mut">Формирование документа...</p>
+        </div>
+        <div class="preview-empty" id="prev-empty">
+          <i class="fa-solid fa-file-circle-plus"></i>
+          <p>Заполните форму и нажмите «Сформировать»</p>
+          <p class="sub">Документ будет создан по стандартам Touch Oil</p>
+        </div>
+        <div class="preview-body" id="prev-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       ДАЙДЖЕСТ
+  ═══════════════════════════════════════ -->
+  <div class="page" id="pg-digest">
+    <div class="ptbar">
+      <div class="ptbar-title"><i class="fa-solid fa-newspaper"></i>Дайджест отрасли</div>
+      <span class="fs13 fh c-mut">Обновлено 18 мин. назад</span>
+      <button class="btn btn-primary" onclick="genReport()"><i class="fa-solid fa-chart-bar"></i> Квартальный отчёт</button>
+    </div>
+    <div style="flex:1;overflow:hidden;display:flex;flex-direction:column">
+      <div class="digest-toolbar">
+        <span class="fs12 fh c-mut">Направления:</span>
+        <div class="fchip active" onclick="this.classList.toggle('active')">Все</div>
+        <div class="fchip" onclick="this.classList.toggle('active')">Бурение</div>
+        <div class="fchip" onclick="this.classList.toggle('active')">МУН</div>
+        <div class="fchip" onclick="this.classList.toggle('active')">ГТИ</div>
+        <div class="fchip" onclick="this.classList.toggle('active')">Автоматизация</div>
+        <div class="fchip" onclick="this.classList.toggle('active')">Регуляторика</div>
+        <select class="input" style="width:auto;padding:5px 10px;margin-left:auto">
+          <option>7 дней</option><option>Сегодня</option><option>30 дней</option>
+        </select>
+      </div>
+      <div style="flex:1;overflow-y:auto">
+        <div class="digest-report" id="d-report">
+          <div class="rep-hdr">
+            <div class="rep-title"><i class="fa-solid fa-chart-bar c-acc" style="margin-right:8px"></i>Квартальный отчёт по отрасли — Q1 2026</div>
+            <button class="btn btn-sm"><i class="fa-solid fa-file-word"></i> .docx</button>
+            <button class="btn btn-sm"><i class="fa-solid fa-file-pdf"></i> .pdf</button>
+            <button class="btn btn-sm" onclick="document.getElementById('d-report').classList.remove('show')"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="rep-body" id="d-report-body"></div>
+        </div>
+        <div class="digest-feed">
+          <div class="news-card">
+            <div class="news-meta"><div class="news-src-tag">Neftegaz.ru</div><div class="news-date">20 мая 2026</div><div class="news-dir"><span class="tag tag-green">МУН</span></div></div>
+            <div class="news-title">«Газпром нефть» завершила пилот химического МУН на Новопортовском месторождении — добыча +18%</div>
+            <div class="news-text">По итогам 18-месячного пилота применение полимерного заводнения на трёх скважинах Новопортовского НГКМ дало прирост дебита 14–22%. Компания планирует тиражирование на 9 месторождений до конца 2026 года.</div>
+            <div class="news-foot"><button class="btn btn-sm"><i class="fa-solid fa-external-link"></i> Источник</button><button class="btn btn-sm"><i class="fa-solid fa-bookmark"></i> Сохранить</button></div>
+          </div>
+          <div class="news-card">
+            <div class="news-meta"><div class="news-src-tag">OilCapital</div><div class="news-date">19 мая 2026</div><div class="news-dir"><span class="tag tag-blue">Бурение</span></div></div>
+            <div class="news-title">Роснефть внедряет систему управления траекторией горизонтальных скважин в реальном времени</div>
+            <div class="news-text">Система позволяет корректировать направление бурения без остановки долота. На двух пилотных скважинах в Юганскнефтегазе сократило время бурения на 11%.</div>
+            <div class="news-foot"><button class="btn btn-sm"><i class="fa-solid fa-external-link"></i> Источник</button><button class="btn btn-sm"><i class="fa-solid fa-bookmark"></i> Сохранить</button></div>
+          </div>
+          <div class="news-card">
+            <div class="news-meta"><div class="news-src-tag">Минэнерго РФ</div><div class="news-date">18 мая 2026</div><div class="news-dir"><span class="tag tag-amber">Регуляторика</span></div></div>
+            <div class="news-title">Минэнерго обязало ВИНК отчитываться о внедрении цифровых двойников скважин с 2027 года</div>
+            <div class="news-text">Приказ №214 устанавливает требования к отчётности компаний с добычей свыше 10 млн тонн по внедрению технологий цифровых двойников. Штрафы за нарушение — от 5 млн руб.</div>
+            <div class="news-foot"><button class="btn btn-sm"><i class="fa-solid fa-external-link"></i> Источник</button><button class="btn btn-sm"><i class="fa-solid fa-bookmark"></i> Сохранить</button></div>
+          </div>
+          <div class="news-card">
+            <div class="news-meta"><div class="news-src-tag">Pro-Arctic</div><div class="news-date">17 мая 2026</div><div class="news-dir"><span class="tag tag-blue">ГТИ</span></div></div>
+            <div class="news-title">«Сургутнефтегаз» увеличивает объём ГТИ при бурении в Арктической зоне на 40%</div>
+            <div class="news-text">Расширение программы геолого-технологических исследований на арктических месторождениях. К 2027 году плановое покрытие — 95% новых скважин.</div>
+            <div class="news-foot"><button class="btn btn-sm"><i class="fa-solid fa-external-link"></i> Источник</button><button class="btn btn-sm"><i class="fa-solid fa-bookmark"></i> Сохранить</button></div>
+          </div>
+          <div class="news-card">
+            <div class="news-meta"><div class="news-src-tag">RusEnergy</div><div class="news-date">16 мая 2026</div><div class="news-dir"><span class="tag tag-green">МУН</span></div></div>
+            <div class="news-title">Лукойл расширяет применение микробиологического МУН на Пермском кластере</div>
+            <div class="news-text">Пилот БМУН на двух месторождениях показал прирост добычи 8–12%. Инвестиции в тиражирование — 2,1 млрд руб. в 2026 году.</div>
+            <div class="news-foot"><button class="btn btn-sm"><i class="fa-solid fa-external-link"></i> Источник</button><button class="btn btn-sm"><i class="fa-solid fa-bookmark"></i> Сохранить</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       РЫНОЧНЫЕ ИДЕИ
+  ═══════════════════════════════════════ -->
+  <div class="page" id="pg-ideas">
+    <div class="ptbar">
+      <div class="ptbar-title"><i class="fa-solid fa-lightbulb"></i>Рыночные идеи</div>
+      <span class="fs13 fh c-mut">Из 8 аналитических отчётов · Профиль: металлоконструкции, нефтегаз</span>
+      <button class="btn btn-sm"><i class="fa-solid fa-file-arrow-up"></i> Загрузить отчёт</button>
+      <button class="btn btn-sm btn-primary" onclick="alert('Идеи обновляются...')"><i class="fa-solid fa-arrows-rotate"></i> Обновить</button>
+    </div>
+    <div style="padding:8px 18px;border-bottom:1px solid var(--border);display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--bg-panel);flex-shrink:0">
+      <span class="fs12 fh c-mut">Источники:</span>
+      <div class="src-chip"><i class="fa-solid fa-file-pdf"></i>McKinsey Energy Report 2026</div>
+      <div class="src-chip"><i class="fa-solid fa-file-pdf"></i>Frost &amp; Sullivan нефтесервис РФ</div>
+      <div class="src-chip"><i class="fa-solid fa-file-pdf"></i>BurExpo-2026 материалы</div>
+    </div>
+    <div class="ideas-wrap" style="flex:1;overflow:hidden">
+      <div class="ideas-kanban">
+        <div class="kan-col">
+          <div class="kan-hdr kh-new"><span>Новые</span><span>4</span></div>
+          <div class="idea-card" onclick="showIdea('Производство модульных резервуарных парков под ключ','McKinsey · BurExpo','Высокий','38 млрд ₽/год')">
+            <div class="idea-title">Производство модульных резервуарных парков под ключ</div>
+            <div class="idea-meta">Добавлено 20 мая 2026</div>
+            <span class="tag tag-green" style="font-size:11px"><i class="fa-solid fa-arrow-trend-up"></i> Высокий потенциал</span>
+            <div class="idea-src">McKinsey · BurExpo-2026</div>
+          </div>
+          <div class="idea-card" onclick="showIdea('Сервис покрытий для коррозионной защиты нефтепроводов','Frost & Sullivan 2026','Высокий','22 млрд ₽/год')">
+            <div class="idea-title">Сервис покрытий для коррозионной защиты нефтепроводов</div>
+            <div class="idea-meta">Добавлено 19 мая 2026</div>
+            <span class="tag tag-green" style="font-size:11px"><i class="fa-solid fa-arrow-trend-up"></i> Высокий потенциал</span>
+            <div class="idea-src">Frost &amp; Sullivan 2026</div>
+          </div>
+          <div class="idea-card" onclick="showIdea('Производство мобильных блок-боксов для малых УКПГ','McKinsey 2026','Средний','8 млрд ₽/год')">
+            <div class="idea-title">Производство мобильных блок-боксов для малых УКПГ</div>
+            <div class="idea-meta">Добавлено 18 мая 2026</div>
+            <span class="tag tag-amber" style="font-size:11px">Средний потенциал</span>
+            <div class="idea-src">McKinsey 2026</div>
+          </div>
+          <div class="idea-card" onclick="showIdea('Поставка конструкций для ВИЭ-объектов в ХМАО','BurExpo-2026','Неочевидный','—')">
+            <div class="idea-title">Поставка конструкций для ВИЭ-объектов в ХМАО</div>
+            <div class="idea-meta">Добавлено 17 мая 2026</div>
+            <span class="tag tag-gray" style="font-size:11px">Неочевидный потенциал</span>
+            <div class="idea-src">BurExpo-2026</div>
+          </div>
+        </div>
+        <div class="kan-col">
+          <div class="kan-hdr kh-work"><span>В проработке</span><span>2</span></div>
+          <div class="idea-card" onclick="showIdea('Выход на рынок ПАО Новатэк — СПГ-оборудование','Frost & Sullivan · BurExpo','Высокий','45 млрд ₽/год')">
+            <div class="idea-title">Выход на рынок ПАО «Новатэк» — СПГ-оборудование</div>
+            <div class="idea-meta">С 12 мая 2026</div>
+            <span class="tag tag-green" style="font-size:11px"><i class="fa-solid fa-arrow-trend-up"></i> Высокий потенциал</span>
+            <div class="idea-src">Frost &amp; Sullivan · BurExpo</div>
+          </div>
+          <div class="idea-card" onclick="showIdea('Партнёрство с производителями нержавеющего проката','McKinsey 2026','Средний','—')">
+            <div class="idea-title">Партнёрство с производителями нержавеющего проката</div>
+            <div class="idea-meta">С 8 мая 2026</div>
+            <span class="tag tag-amber" style="font-size:11px">Средний потенциал</span>
+            <div class="idea-src">McKinsey 2026</div>
+          </div>
+        </div>
+        <div class="kan-col">
+          <div class="kan-hdr kh-done"><span>Реализованы</span><span>1</span></div>
+          <div class="idea-card">
+            <div class="idea-title">Сертификация по ГОСТ Р для поставок в Роснефть</div>
+            <div class="idea-meta">Завершено апрель 2026</div>
+            <span class="tag tag-green" style="font-size:11px"><i class="fa-solid fa-check"></i> Выполнено</span>
+          </div>
+        </div>
+        <div class="kan-col">
+          <div class="kan-hdr kh-pass"><span>Отклонены</span><span>2</span></div>
+          <div class="idea-card" style="opacity:.5">
+            <div class="idea-title">Производство буровых долот</div>
+            <div class="idea-meta c-mut">Слишком высокий capex</div>
+          </div>
+          <div class="idea-card" style="opacity:.5">
+            <div class="idea-title">Экспорт конструкций в страны СНГ</div>
+            <div class="idea-meta c-mut">Логистические ограничения</div>
+          </div>
+        </div>
+      </div>
+      <!-- Idea detail panel -->
+      <div class="idea-detail" id="idea-det">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="font-family:var(--font-h);font-size:14px;font-weight:700;flex:1" id="id-title">—</div>
+          <button class="btn btn-sm btn-icon" onclick="hideIdea()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="card">
+          <div class="fs12 c-mut fh fw6" style="text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Потенциал рынка</div>
+          <div style="font-family:var(--font-h);font-size:22px;font-weight:700;color:var(--accent)" id="id-market">—</div>
+          <div class="fs12 c-mut mt4" id="id-pot">—</div>
+        </div>
+        <div>
+          <div class="fs12 c-mut fh fw6 mb8" style="text-transform:uppercase;letter-spacing:.5px">Что есть vs что нужно</div>
+          <div class="cap-row cap-have"><div class="cap-ico"><i class="fa-solid fa-check"></i></div>Производство резервуаров — ключевая компетенция</div>
+          <div class="cap-row cap-have"><div class="cap-ico"><i class="fa-solid fa-check"></i></div>Сварочные и покрасочные мощности</div>
+          <div class="cap-row cap-need"><div class="cap-ico"><i class="fa-solid fa-wrench"></i></div>Партнёр по КИПиА и насосному оборудованию</div>
+          <div class="cap-row cap-need"><div class="cap-ico"><i class="fa-solid fa-wrench"></i></div>Инжиниринговые компетенции — найм или субподряд</div>
+        </div>
+        <div>
+          <div class="fs12 c-mut fh fw6 mb8" style="text-transform:uppercase;letter-spacing:.5px">Шаги</div>
+          <div class="step-item"><div class="step-num">1</div><div class="step-txt"><b>Мес. 1–2:</b> Переговоры с 3–5 потенциальными заказчиками из базы</div></div>
+          <div class="step-item"><div class="step-num">2</div><div class="step-txt"><b>Мес. 2–3:</b> Поиск субподрядчиков по КИПиА и насосному оборудованию</div></div>
+          <div class="step-item"><div class="step-num">3</div><div class="step-txt"><b>Мес. 4–5:</b> Участие в 2–3 тендерах с комплексным предложением</div></div>
+          <div class="step-item"><div class="step-num">4</div><div class="step-txt"><b>Год 2:</b> Выделенное подразделение, найм инженера-технолога</div></div>
+        </div>
+        <div style="display:flex;gap:7px;padding-top:4px;border-top:1px solid var(--border)">
+          <button class="btn btn-primary btn-sm" style="flex:1;justify-content:center"><i class="fa-solid fa-arrow-right"></i> В работу</button>
+          <button class="btn btn-danger btn-sm"><i class="fa-solid fa-xmark"></i> Отклонить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       ADMIN
+  ═══════════════════════════════════════ -->
+  <div class="page" id="pg-admin">
+    <div class="ptbar">
+      <div class="ptbar-title"><i class="fa-solid fa-gauge-high"></i>Администрирование</div>
+      <button class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Добавить компанию</button>
+    </div>
+    <div class="admin-layout" style="flex:1;overflow:hidden">
+      <div class="admin-nav">
+        <div class="admin-nav-item active" onclick="adminPanel('adm-overview',this)"><i class="fa-solid fa-gauge-high"></i> Обзор</div>
+        <div class="admin-nav-item" onclick="adminPanel('adm-docs',this)"><i class="fa-solid fa-folder-open"></i> Документы <span class="nav-pill pill-red" style="margin-left:auto">3</span></div>
+        <div class="admin-nav-item" onclick="adminPanel('adm-sources',this)"><i class="fa-solid fa-rss"></i> Источники</div>
+        <div class="admin-nav-item" onclick="adminPanel('adm-users',this)"><i class="fa-solid fa-users"></i> Пользователи</div>
+        <div class="admin-nav-item" onclick="adminPanel('adm-billing',this)"><i class="fa-solid fa-credit-card"></i> Биллинг</div>
+      </div>
+      <div class="admin-content">
+        <!-- Overview -->
+        <div class="admin-panel active" id="adm-overview">
+          <div class="sg4">
+            <div class="stat-card"><div class="stat-label">Компании</div><div class="stat-value">12</div><div class="stat-trend"><i class="fa-solid fa-arrow-up"></i> +2 за месяц</div></div>
+            <div class="stat-card"><div class="stat-label">Документов</div><div class="stat-value">3 284</div><div class="stat-trend warn"><i class="fa-solid fa-circle-half-stroke"></i> 7 на индексации</div></div>
+            <div class="stat-card"><div class="stat-label">Запросов/мес</div><div class="stat-value">15 892</div><div class="stat-trend"><i class="fa-solid fa-arrow-up"></i> ↑ 23%</div></div>
+            <div class="stat-card"><div class="stat-label">Инфра-расходы</div><div class="stat-value">$12 810</div><div class="stat-trend muted">май 2026</div></div>
+          </div>
+          <div class="admin-sec-title">Компании и активность</div>
+          <table class="dtable">
+            <thead><tr><th>Компания</th><th>Документов</th><th>Пользователей</th><th>Запросов/мес</th><th>Активность</th><th>Статус</th></tr></thead>
+            <tbody>
+              <tr><td><b>ООО «НефтеПром»</b></td><td>412</td><td>18</td><td>4 201</td><td>сегодня, 12:34</td><td><span class="tag tag-green">Активна</span></td></tr>
+              <tr><td><b>АО «МеталлСтрой»</b></td><td>287</td><td>11</td><td>2 850</td><td>сегодня, 11:20</td><td><span class="tag tag-green">Активна</span></td></tr>
+              <tr><td><b>ООО «СибСтройГрупп»</b></td><td>156</td><td>7</td><td>1 340</td><td>вчера, 18:05</td><td><span class="tag tag-green">Активна</span></td></tr>
+              <tr><td><b>ПАО «ТрансОйлСервис»</b></td><td>99</td><td>5</td><td>820</td><td>19 мая</td><td><span class="tag tag-blue">Онбординг</span></td></tr>
+              <tr><td><b>ООО «АрктикБур»</b></td><td>0</td><td>3</td><td>—</td><td>—</td><td><span class="tag tag-gray">Настройка</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Docs -->
+        <div class="admin-panel" id="adm-docs">
+          <div class="upload-drop" onclick="alert('Выберите файлы для загрузки')">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <div style="font-family:var(--font-h);font-size:14px;font-weight:600;margin-bottom:3px">Перетащите файлы или нажмите для выбора</div>
+            <div style="font-size:12.5px;color:var(--text-muted)">PDF, DOCX, XLSX, PPTX · до 50 МБ на файл</div>
+          </div>
+          <div class="admin-sec-title">Очередь обработки</div>
+          <div class="fq-item"><div class="fq-ico c-acc"><i class="fa-solid fa-circle-check"></i></div><div class="fq-info"><div class="fq-name">Регламент командировок №РК-2024-11.pdf</div><div class="fq-meta">345 КБ · 12 стр. · 847 фрагментов проиндексировано</div></div><span class="tag tag-green">Готов</span></div>
+          <div class="fq-item"><div class="fq-ico" style="color:var(--blue)"><i class="fa-solid fa-rotate fa-spin"></i></div><div class="fq-info"><div class="fq-name">Стандарт ОТ и ПБ 2026.pdf</div><div class="fq-meta">1,2 МБ · Извлечение текста... 48%</div><div class="prog-bar"><div class="prog-fill" style="width:48%;background:var(--blue)"></div></div></div><span class="tag tag-blue">Обработка</span></div>
+          <div class="fq-item"><div class="fq-ico c-acc"><i class="fa-solid fa-circle-check"></i></div><div class="fq-info"><div class="fq-name">Положение об оплате командировок.docx</div><div class="fq-meta">89 КБ · 7 стр. · 312 фрагментов</div></div><span class="tag tag-green">Готов</span></div>
+          <div class="fq-item"><div class="fq-ico c-red"><i class="fa-solid fa-circle-exclamation"></i></div><div class="fq-info"><div class="fq-name">Скан — Приказ о назначении (нечитаемый).pdf</div><div class="fq-meta">2,1 МБ · Ошибка OCR: качество скана ниже 60 DPI</div></div><div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end"><span class="tag tag-red">Ошибка</span><button class="btn btn-sm">Заново</button></div></div>
+        </div>
+        <!-- Sources -->
+        <div class="admin-panel" id="adm-sources">
+          <div class="admin-sec-title">Источники мониторинга <button class="btn btn-sm btn-primary"><i class="fa-solid fa-plus"></i> Добавить</button></div>
+          <div class="src-row"><div class="src-row-name"><b>nalog.gov.ru</b> — Новости и разъяснения ФНС</div><div class="src-row-type">Сайт · каждые 2ч</div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="src-row"><div class="src-row-name"><b>minfin.gov.ru</b> — Письма и акты Минфина</div><div class="src-row-type">Сайт · каждые 4ч</div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="src-row"><div class="src-row-name"><b>Klerk.ru RSS</b> — Бухгалтерские и налоговые новости</div><div class="src-row-type">RSS · 30 мин</div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="src-row"><div class="src-row-name"><b>Neftegaz.ru RSS</b> — Нефтегазовая отрасль</div><div class="src-row-type">RSS · 30 мин</div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="src-row"><div class="src-row-name"><b>OilCapital.ru</b> — Нефтесервис, добыча</div><div class="src-row-type">Сайт · каждые 2ч</div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+          <div class="src-row"><div class="src-row-name"><b>kad.arbitr.ru</b> — Картотека арбитражных дел</div><div class="src-row-type">API · раз в сутки</div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="src-row"><div class="src-row-name"><b>Pro-Arctic</b> — Арктические проекты и нефтедобыча</div><div class="src-row-type">RSS · каждые 2ч</div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+        </div>
+        <!-- Users -->
+        <div class="admin-panel" id="adm-users">
+          <div class="admin-sec-title">Пользователи — ООО «НефтеПром» <button class="btn btn-sm btn-primary"><i class="fa-solid fa-plus"></i> Пригласить</button></div>
+          <table class="dtable">
+            <thead><tr><th>Пользователь</th><th>Email</th><th>Роль</th><th>Запросов</th><th>Модули</th><th>Статус</th></tr></thead>
+            <tbody>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#047857,#059669);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0">ИВ</div>Иванов В.А.</div></td><td>ivanov@nefteprom.ru</td><td><span class="tag tag-blue">Администратор</span></td><td>342</td><td>Все</td><td><span class="tag tag-green">Активен</span></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#0284c7,#0369a1);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0">АС</div>Смирнова А.С.</div></td><td>smirnova@nefteprom.ru</td><td><span class="tag tag-gray">Финансист</span></td><td>218</td><td>Налоговый, База знаний</td><td><span class="tag tag-green">Активна</span></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#d97706,#b45309);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0">КП</div>Петров К.И.</div></td><td>petrov@nefteprom.ru</td><td><span class="tag tag-gray">Закупки</span></td><td>194</td><td>Партнёры, Конструктор</td><td><span class="tag tag-green">Активен</span></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#6d28d9,#5b21b6);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0">ДК</div>Козлов Д.Р.</div></td><td>kozlov@nefteprom.ru</td><td><span class="tag tag-gray">Пользователь</span></td><td>87</td><td>База знаний</td><td><span class="tag tag-green">Активен</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Billing -->
+        <div class="admin-panel" id="adm-billing">
+          <div class="sg3">
+            <div class="stat-card"><div class="stat-label">Расходы май 2026</div><div class="stat-value">$12 810</div><div class="stat-trend">≈ 1,15 млн ₽</div></div>
+            <div class="stat-card"><div class="stat-label">Выставлено клиентам</div><div class="stat-value">4 850 000 ₽</div><div class="stat-trend">12 компаний</div></div>
+            <div class="stat-card"><div class="stat-label">Маржа платформы</div><div class="stat-value">76%</div><div class="stat-trend"><i class="fa-solid fa-arrow-up"></i> +3% к апрелю</div></div>
+          </div>
+          <div class="admin-sec-title">Расходы по разделам</div>
+          <div class="bill-row"><div class="bill-lbl"><span>База знаний</span><b>$3 840 · 32%</b></div><div class="bill-bar"><div class="bill-fill" style="width:32%;background:var(--accent)"></div></div></div>
+          <div class="bill-row"><div class="bill-lbl"><span>Налоговый</span><b>$2 562 · 20%</b></div><div class="bill-bar"><div class="bill-fill" style="width:20%;background:var(--blue)"></div></div></div>
+          <div class="bill-row"><div class="bill-lbl"><span>Поиск партнёров</span><b>$1 921 · 15%</b></div><div class="bill-bar"><div class="bill-fill" style="width:15%;background:var(--amber)"></div></div></div>
+          <div class="bill-row"><div class="bill-lbl"><span>Конструктор</span><b>$1 537 · 12%</b></div><div class="bill-bar"><div class="bill-fill" style="width:12%;background:#8b5cf6"></div></div></div>
+          <div class="bill-row"><div class="bill-lbl"><span>Дайджест</span><b>$1 281 · 10%</b></div><div class="bill-bar"><div class="bill-fill" style="width:10%;background:#06b6d4"></div></div></div>
+          <div class="bill-row"><div class="bill-lbl"><span>Рыночные идеи</span><b>$1 669 · 11%</b></div><div class="bill-bar"><div class="bill-fill" style="width:11%;background:var(--accent)"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </main>
+</div>
+
+<script>
+/* =========================================================
+   NAVIGATION
+========================================================= */
+const bcMap = {
+  'pg-knowledge':   ['Инструменты','База знаний'],
+  'pg-tax':         ['Инструменты','Налоговый'],
+  'pg-partners':    ['Инструменты','Поиск партнёров'],
+  'pg-constructor': ['Инструменты','Конструктор'],
+  'pg-digest':      ['Аналитика','Дайджест'],
+  'pg-ideas':       ['Аналитика','Рыночные идеи'],
+  'pg-admin':       ['Система','Администрирование'],
+};
+
+function showPage(id, el) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById(id)?.classList.add('active');
+  if (el) el.classList.add('active');
+  const bc = bcMap[id] || ['—','—'];
+  document.getElementById('bc-par').textContent = bc[0];
+  document.getElementById('bc-cur').textContent = bc[1];
+}
+
+function toggleTheme() {
+  const isLight = document.body.getAttribute('data-theme') === 'light';
+  document.body.setAttribute('data-theme', isLight ? '' : 'light');
+  document.getElementById('theme-ico').className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+}
+
+function switchRole(role) {
+  document.getElementById('btn-user').classList.toggle('active', role==='user');
+  document.getElementById('btn-admin').classList.toggle('active', role==='admin');
+  document.getElementById('nav-user').style.display = role==='user' ? 'block' : 'none';
+  document.getElementById('nav-admin').style.display = role==='admin' ? 'block' : 'none';
+  if (role === 'admin') {
+    document.getElementById('u-name').textContent = 'Александр В. (Админ)';
+    document.getElementById('u-dept').textContent = 'IT-Департамент';
+    showPage('pg-admin', null);
+  } else {
+    document.getElementById('u-name').textContent = 'Александр В.';
+    document.getElementById('u-dept').textContent = 'Департамент управления';
+    showPage('pg-knowledge', document.querySelector('[data-pg="pg-knowledge"]'));
+  }
+}
+
+function showAdminPanel(id) {
+  // called from sidebar — switch to admin page and open panel
+  showPage('pg-admin', null);
+  adminPanel(id, null);
+}
+
+function adminPanel(id, el) {
+  document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.admin-nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById(id)?.classList.add('active');
+  if (el) el.classList.add('active');
+}
+
+/* =========================================================
+   DOCUMENT TREE
+========================================================= */
+function toggleFolder(el) {
+  const isOpen = el.classList.toggle('open');
+  const files = el.nextElementSibling;
+  if (files && files.classList.contains('dt-files')) files.style.display = isOpen ? '' : 'none';
+}
+function selFile(el) {
+  document.querySelectorAll('.dt-file').forEach(f=>f.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+/* =========================================================
+   KNOWLEDGE BASE CHAT
+========================================================= */
+const kbAnswers = {
+  материальн: ()=>`Согласно <strong>Положению о материальной помощи Touch Oil (ПМП-2024-03)</strong>, п. 3.1:<br><br>• Рождение ребёнка — 50 000 ₽<br>• Смерть близкого родственника — 40 000 ₽<br>• Бракосочетание (первое) — 30 000 ₽<br>• Тяжёлое заболевание — до 100 000 ₽ (по решению комиссии)<br><br>Заявление подаётся в HR-отдел с подтверждающими документами.`,
+  отпуск: ()=>`По <strong>Положению об отпусках Touch Oil (ПО-2023-09)</strong>:<br><br>Внеочередной отпуск (без сохранения з/п) предоставляется:<br>• Рождение ребёнка — до 5 дней<br>• Свадьба — до 5 дней<br>• Смерть близкого — до 5 дней<br>• Иные семейные обстоятельства — по решению руководителя<br><br>Заявление — не позднее чем за 3 дня до начала.`,
+  лимит: ()=>`По <strong>Политике закупок МТР Touch Oil (ПЗ-2026-01)</strong>, раздел 4:<br><br>• До 100 000 ₽ — решение начальника подразделения<br>• 100 000 – 500 000 ₽ — согласование с директором по закупкам<br>• Свыше 500 000 ₽ — обязательный тендер (п. 5.2)<br><br>Исключение: аварийные закупки ОТиПБ — до 300 000 ₽ с уведомлением постфактум.`,
+  склад: ()=>`Согласно <strong>Регламенту учёта ТМЦ Touch Oil (РУ-2024-07)</strong>, п. 6.1:<br><br>Порядок сдачи на склад:<br>1. Оформить требование-накладную (форма М-11) в 1С<br>2. Согласовать с заведующим складом за 1 рабочий день<br>3. Предоставить материалы с подписанной накладной<br>4. Получить экземпляр с отметкой кладовщика<br>5. Передать в бухгалтерию в течение 3 дней`,
+};
+
+function kbQuery(text) {
+  const inp = document.getElementById('kb-in');
+  const q = text || inp.value.trim();
+  if (!q) return;
+  inp.value = '';
+  const msgs = document.getElementById('kb-msgs');
+  addMsg(msgs, 'user', q);
+  const lid = addLoader(msgs);
+  setTimeout(()=>{
+    removeLoader(msgs, lid);
+    const lq = q.toLowerCase();
+    let ans = '';
+    if (lq.includes('матер')||lq.includes('помощ')) ans = kbAnswers['материальн']();
+    else if (lq.includes('отпуск')||lq.includes('отдых')) ans = kbAnswers['отпуск']();
+    else if (lq.includes('лимит')||lq.includes('закупк')||lq.includes('тендер')) ans = kbAnswers['лимит']();
+    else if (lq.includes('склад')||lq.includes('тмц')||lq.includes('накладн')) ans = kbAnswers['склад']();
+    else ans = `По документам Touch Oil на запрос «${q}»:<br><br>Процедура регламентируется внутренними стандартами компании от 2025–2026 гг. Требуется соблюдение регламентов безопасности и визирование непосредственным руководителем. Уточните запрос или выберите документ в дереве слева.`;
+    addMsgSys(msgs, ans, ['Корпоративный регламент Touch Oil']);
+  }, 1100);
+}
+
+/* =========================================================
+   TAX MODULE
+========================================================= */
+function setTopic(el) { document.querySelectorAll('.tax-topic').forEach(t=>t.classList.remove('active')); el.classList.add('active'); }
+
+function showFNS() { document.getElementById('fns-panel').classList.add('show'); }
+
+function genTaxDraft() {
+  const block = document.getElementById('draft-block');
+  block.style.display = 'block';
+  const ta = document.getElementById('draft-ta');
+  ta.value = 'Формирование черновика...';
+  setTimeout(()=>{
+    ta.value = `В ИФНС России №18 по г. Москве\nОт: ООО «Touch Oil»\nИНН: 8602XXXXXX\n\nВОЗРАЖЕНИЯ И ПОЯСНЕНИЯ\nв ответ на Требование №23940/2026\n\n1. Все операции с ООО «ТехноСтрой» и ООО «СтройМаш» носили реальный характер, подтверждённый первичными документами и ТТН.\n\n2. Расхождения в Разделе 8 декларации по НДС за Q1 2026 обусловлены различными периодами принятия к учёту счетов-фактур (дата выставления — 31.12.2025, дата получения и принятия к учёту — 10.01.2026). Данный порядок соответствует п. 1.1 ст. 172 НК РФ.\n\n3. В рамках должной осмотрительности контрагенты проверены по внутреннему регламенту СБ Touch Oil (Рейтинг надёжности: ААА). Производственные мощности соответствуют объёмам поставок.\n\nПрилагаем пакет документов согласно приложению №1 на 42 листах.\n\nРуководитель правового департамента Touch Oil\n__________ / В.М. Ковалев /`;
+    block.scrollIntoView({behavior:'smooth'});
+  }, 1400);
+}
+
+function taxQuery(text) {
+  const inp = document.getElementById('tax-in');
+  const q = text || inp.value.trim();
+  if (!q) return;
+  inp.value = '';
+  const msgs = document.getElementById('tax-msgs');
+  addMsg(msgs, 'user', q);
+  const lid = addLoader(msgs,'shield-halved');
+  setTimeout(()=>{
+    removeLoader(msgs, lid);
+    addMsgSys(msgs,
+      `По запросу «${q}»:<br><br>Согласно актуальным данным nalog.gov.ru и разъяснениям Минфина РФ: норма регулируется действующей редакцией НК РФ. Рекомендуем дополнительно проверить письма ФНС за последние 3 месяца на официальном портале. Последние изменения вступили в силу 01.01.2026.`,
+      ['nalog.gov.ru','Письмо Минфина']
+    );
+  }, 1100);
+}
+
+/* =========================================================
+   PARTNERS
+========================================================= */
+function doSearch() {
+  const r = document.getElementById('p-search').value.trim();
+  if (!r) return;
+  const area = document.querySelector('.results-list');
+  area.style.opacity = '.4';
+  setTimeout(()=>{ area.style.opacity = '1'; area.style.transition = 'opacity .4s'; }, 700);
+}
+
+function openCard(name, meta, fl, rev, exp) {
+  document.getElementById('plist').classList.add('hidden');
+  const det = document.getElementById('pcard');
+  det.classList.add('show');
+  document.getElementById('card-name').textContent = name;
+  document.getElementById('card-meta').textContent = meta;
+  document.getElementById('cm-rev').textContent = rev;
+  document.getElementById('cm-fl').textContent = fl;
+  document.getElementById('cm-exp').textContent = exp;
+  cardTab('ct-ov', document.querySelector('#pcard .tbtab'));
+}
+
+function closeCard() {
+  document.getElementById('plist').classList.remove('hidden');
+  document.getElementById('pcard').classList.remove('show');
+}
+
+function cardTab(id, el) {
+  document.querySelectorAll('.ctab-content').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id)?.classList.add('active');
+  document.querySelectorAll('#pcard .tbtab').forEach(t=>t.classList.remove('active'));
+  if (el) el.classList.add('active');
+  else document.querySelector('#pcard .tbtab')?.classList.add('active');
+}
+
+/* =========================================================
+   CONSTRUCTOR
+========================================================= */
+function genDoc() {
+  const txt = document.getElementById('doc-text').value.trim();
+  if (!txt) { alert('Введите описание задачи'); return; }
+  const type = document.getElementById('doc-type').value;
+  document.getElementById('prev-empty').style.display = 'none';
+  document.getElementById('prev-body').style.display = 'none';
+  const load = document.getElementById('prev-load');
+  load.style.display = 'flex';
+  setTimeout(()=>{
+    load.style.display = 'none';
+    const body = document.getElementById('prev-body');
+    body.style.display = 'block';
+    document.getElementById('prev-copy').style.display = '';
+    document.getElementById('prev-dl').style.display = '';
+    if (type === 'tz') {
+      document.getElementById('prev-title').textContent = 'ТЗ — Черновик';
+      body.textContent = `УТВЕРЖДАЮ:\nДиректор по закупкам МТР\nООО «Touch Oil»\n_____________\n\nТЕХНИЧЕСКОЕ ЗАДАНИЕ\nна поставку оборудования для объектов Touch Oil\n\n1. ОБЩИЕ ТРЕБОВАНИЯ\n1.1. Целевое назначение: ${txt.substring(0,160)}\n1.2. Срок поставки: не позднее 01 сентября 2026 г.\n1.3. Место поставки: объекты Touch Oil, г. Сургут\n\n2. ТЕХНИЧЕСКИЕ ХАРАКТЕРИСТИКИ\n2.1. Соответствие ГОСТ и ТР ТС.\n2.2. Гарантия: не менее 24 месяцев.\n2.3. Комплектность: полная с ЗИП на 12 мес.\n\n3. ТРЕБОВАНИЯ К ПОСТАВЩИКУ\n3.1. Опыт поставок на нефтегазовые объекты — не менее 3 лет.\n3.2. Наличие сертификатов соответствия стандартам Touch Oil.\n3.3. Пройденная процедура должной осмотрительности.\n\n4. УСЛОВИЯ ОПЛАТЫ\nСогласно Положению о закупках МТР Touch Oil (отсрочка 45 дней).`;
+    } else {
+      document.getElementById('prev-title').textContent = 'КП-2026-0892 — Черновик';
+      body.textContent = `КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ\nКому: Партнёрам Touch Oil\nИсх. № TO-2026/892 от 20.05.2026\n\nУважаемые коллеги!\n\nООО «Touch Oil» готово рассмотреть сотрудничество по следующему запросу:\n${txt.substring(0,220)}\n\nУСЛОВИЯ ПОСТАВКИ:\n\n№   Наименование               Кол-во    Цена, ₽       Сумма, ₽\n1   Резервуар РГС-25 09Г2С     200 шт.   142 500       28 500 000\n2   Покраска RAL 7035           200 шт.     8 400        1 680 000\n3   Паспорт изделия + серт.    200 компл.   1 200          240 000\n4   Доставка до Сургута         1 усл.  1 840 000       1 840 000\n\n──────────────────────────────────────────\nИтого без НДС:   32 260 000 ₽\nНДС 20%:          6 452 000 ₽\nИтого с НДС:     38 712 000 ₽\n\nСрок изготовления: 52 рабочих дня\nСрок действия КП: 30 дней\n\nС уважением, Департамент управления Touch Oil`;
+    }
+  }, 1800);
+}
+
+/* =========================================================
+   DIGEST REPORT
+========================================================= */
+function genReport() {
+  const el = document.getElementById('d-report');
+  const body = document.getElementById('d-report-body');
+  body.innerHTML = '<div style="display:flex;align-items:center;gap:12px;padding:4px 0"><div class="spin"></div><span style="font-family:var(--font-h);color:var(--text-muted)">Формирование отчёта...</span></div>';
+  el.classList.add('show');
+  el.scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>{
+    body.innerHTML = `<p>В Q1 2026 нефтесервисный рынок России демонстрирует рост активности в сегментах цифровизации бурения (+31% упоминаний в отраслевых СМИ) и химических методов увеличения нефтеотдачи (МУН, +18%). Ключевые ВИНК — Газпром нефть, Роснефть, Лукойл — тестируют автоматическое управление траекторией скважин и цифровые двойники.</p>
+    <div class="rep-h2"><i class="fa-solid fa-fire" style="margin-right:6px"></i>Ключевые тренды квартала</div>
+    <p>• <b>Автоматизация бурения</b> — снижение времени бурения на 8–15%. Роснефть и Газпром нефть в лидерах.<br>• <b>Химический МУН</b> — переход от пилотов к промышленному тиражированию. Растёт спрос на химреагенты.<br>• <b>Экологический контроль</b> — приказ Минэнерго №214 об обязательных цифровых двойниках с 2027 г.<br>• <b>ГТИ</b> — рост охвата скважин до 95% (Сургутнефтегаз).</p>
+    <div class="rep-h2"><i class="fa-solid fa-building" style="margin-right:6px"></i>Рекомендации</div>
+    <p>1. Рассмотреть выход в сегмент сервисных услуг для МУН — спрос растёт, конкуренция формируется.<br>2. Изучить требования приказа №214 — возможность услуг по подготовке к цифровому двойнику скважины.<br>3. Сургутнефтегаз — потенциальный заказчик услуг ГТИ в связи с расширением программы.</p>`;
+  }, 1800);
+}
+
+/* =========================================================
+   MARKET IDEAS
+========================================================= */
+function showIdea(title, src, pot, market) {
+  const panel = document.getElementById('idea-det');
+  panel.classList.add('show');
+  document.getElementById('id-title').textContent = title;
+  document.getElementById('id-market').textContent = market;
+  document.getElementById('id-pot').textContent = `Потенциал: ${pot} · Источник: ${src}`;
+}
+function hideIdea() { document.getElementById('idea-det').classList.remove('show'); }
+
+/* =========================================================
+   CHAT HELPERS
+========================================================= */
+function addMsg(container, type, text) {
+  const avSrc = type === 'user'
+    ? '<div class="msg-av usr">АВ</div>'
+    : '<div class="msg-av sys"><i class="fa-solid fa-circle-nodes" style="font-size:12px"></i></div>';
+  const bbl = type === 'user'
+    ? `<div class="msg-bbl">${text}</div>`
+    : `<div><div class="msg-bbl">${text}</div></div>`;
+  const el = document.createElement('div');
+  el.className = `msg ${type}`;
+  el.innerHTML = avSrc + bbl;
+  container.appendChild(el);
+  container.scrollTop = container.scrollHeight;
+}
+
+function addLoader(container, icon='circle-nodes') {
+  const id = 'ld'+Date.now();
+  const el = document.createElement('div');
+  el.className = 'msg sys';
+  el.id = id;
+  el.innerHTML = `<div class="msg-av sys"><i class="fa-solid fa-${icon}" style="font-size:12px"></i></div><div class="msg-bbl"><div class="spin"></div></div>`;
+  container.appendChild(el);
+  container.scrollTop = container.scrollHeight;
+  return id;
+}
+
+function removeLoader(container, id) { document.getElementById(id)?.remove(); }
+
+function addMsgSys(container, text, srcs=[]) {
+  const chips = srcs.map(s=>`<div class="src-chip"><i class="fa-solid fa-file-lines" style="color:var(--accent)"></i>${s}</div>`).join('');
+  const el = document.createElement('div');
+  el.className = 'msg sys';
+  el.innerHTML = `<div class="msg-av sys"><i class="fa-solid fa-circle-nodes" style="font-size:12px"></i></div><div><div class="msg-bbl">${text}</div>${chips?`<div class="msg-srcs">${chips}</div>`:''}</div>`;
+  container.appendChild(el);
+  container.scrollTop = container.scrollHeight;
+}
+</script>
+</body>
+</html>
